@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-11-03T10:10:24.061Z",
+  "generatedAt": "2026-11-09T07:07:47.593Z",
   "source": "weekly curator",
-  "count": 230,
+  "count": 214,
   "catalogue": [
     {
       "id": "d-itv-70-up",
@@ -202,6 +202,14 @@
       "type": "tv",
       "date": "2026",
       "blurb": "Karla Crome’s five-part inheritance drama set in Jamaica."
+    },
+    {
+      "id": "d-skyone-possession",
+      "title": "Possession",
+      "platform": "skyone",
+      "type": "tv",
+      "date": "2026",
+      "blurb": "Five-part series by Karla Crome; a young lawyer goes to Jamaica to challenge an inheritance claim."
     },
     {
       "id": "d-itv-professor-t-series-4",
@@ -508,182 +516,6 @@
       "blurb": "New true-crime drama in Disney+ UK's October line-up."
     },
     {
-      "id": "d-prime-helluva-boss-season-3",
-      "title": "Helluva Boss — Season 3",
-      "platform": "prime",
-      "type": "tv",
-      "date": "2026-10-14",
-      "blurb": "Third season of the adult animated musical comedy about a demon assassination agency."
-    },
-    {
-      "id": "d-prime-love-of-your-life",
-      "title": "Love of Your Life",
-      "platform": "prime",
-      "type": "film",
-      "date": "2026-10-14",
-      "blurb": "Romantic drama starring Margaret Qualley and Gabriel Basso."
-    },
-    {
-      "id": "d-disney-megastorm-season-1",
-      "title": "Megastorm — Season 1",
-      "platform": "disney",
-      "type": "tv",
-      "date": "2026-10-14",
-      "blurb": "New factual series debuting mid-month."
-    },
-    {
-      "id": "d-skyone-rob-romesh-vs-season-9",
-      "title": "Rob & Romesh Vs… — Season 9",
-      "platform": "skyone",
-      "type": "tv",
-      "date": "2026-10-14",
-      "blurb": "The comedians try new skills and sports around the world."
-    },
-    {
-      "id": "d-iplayer-the-book-that-changed-my-life",
-      "title": "The Book That Changed My Life",
-      "platform": "iplayer",
-      "type": "film",
-      "date": "2026-10-14",
-      "blurb": "Documentary featuring Queen Camilla on how reading changes lives (date unconfirmed)."
-    },
-    {
-      "id": "d-disney-the-lowdown-season-2",
-      "title": "The Lowdown — Season 2",
-      "platform": "disney",
-      "type": "tv",
-      "date": "2026-10-14",
-      "blurb": "Ethan Hawke as a Tulsa citizen journalist seeking truth."
-    },
-    {
-      "id": "d-disney-visionquest",
-      "title": "VisionQuest",
-      "platform": "disney",
-      "type": "tv",
-      "date": "2026-10-14",
-      "blurb": "Marvel series: a rebooted Vision protects a mysterious boy who may be his son."
-    },
-    {
-      "id": "d-netflix-hollywood-arts-season-1",
-      "title": "Hollywood Arts — Season 1",
-      "platform": "netflix",
-      "type": "tv",
-      "date": "2026-10-15",
-      "blurb": "Victorious spin-off: Trina Vega returns to her old school as an unqualified substitute teacher."
-    },
-    {
-      "id": "d-netflix-the-diplomat-season-4",
-      "title": "The Diplomat — Season 4",
-      "platform": "netflix",
-      "type": "tv",
-      "date": "2026-10-15",
-      "blurb": "Keri Russell as Kate Wyler amid a Russian weapon conspiracy."
-    },
-    {
-      "id": "d-netflix-the-storm",
-      "title": "The Storm",
-      "platform": "netflix",
-      "type": "film",
-      "date": "2026-10-15",
-      "blurb": "Swedish dark comedy trapping old friends at a northern farm during a 45th birthday dinner."
-    },
-    {
-      "id": "d-cinema-forgotten-island",
-      "title": "Forgotten Island",
-      "platform": "cinema",
-      "type": "film",
-      "date": "2026-10-16",
-      "blurb": "DreamWorks animated adventure drawing on Filipino folklore, with voices from H.E.R., Liza Soberano, Dave Franco and Lea Salonga."
-    },
-    {
-      "id": "d-disney-gnomes",
-      "title": "Gnomes",
-      "platform": "disney",
-      "type": "film",
-      "date": "2026-10-16",
-      "blurb": "Horror comedy: an ancient Gnome Queen unleashes killer lawn ornaments in an Australian town. Asa Butterfield stars."
-    },
-    {
-      "id": "d-prime-masterplan",
-      "title": "Masterplan",
-      "platform": "prime",
-      "type": "film",
-      "date": "2026-10-16",
-      "blurb": "Heist film starring Stanley Tucci."
-    },
-    {
-      "id": "d-netflix-norm-the-tale-of-norm-macdonald",
-      "title": "Norm: The Tale of Norm Macdonald",
-      "platform": "netflix",
-      "type": "film",
-      "date": "2026-10-16",
-      "blurb": "Judd Apatow documentary on the comedian's legacy."
-    },
-    {
-      "id": "d-netflix-sacrifice",
-      "title": "Sacrifice",
-      "platform": "netflix",
-      "type": "film",
-      "date": "2026-10-16",
-      "blurb": "Anya Taylor-Joy and Chris Evans; a gala is hijacked by a doomsday cult."
-    },
-    {
-      "id": "d-channel4-soviet-jeans",
-      "title": "Soviet Jeans",
-      "platform": "channel4",
-      "type": "tv",
-      "date": "2026-10-16",
-      "blurb": "Walter Presents: 1979 Latvia, a tailor turns a psychiatric asylum into a counterfeit denim factory."
-    },
-    {
-      "id": "d-cinema-street-fighter",
-      "title": "Street Fighter",
-      "platform": "cinema",
-      "type": "film",
-      "date": "2026-10-16",
-      "blurb": "Capcom adaptation starring Andrew Koji as Ryu, Noah Centineo as Ken, Callina Liang as Chun-Li and Jason Momoa as Blanka."
-    },
-    {
-      "id": "d-netflix-the-disciple",
-      "title": "The Disciple",
-      "platform": "netflix",
-      "type": "film",
-      "date": "2026-10-16",
-      "blurb": "True story of the outsider who talked his way into the Wu-Tang Clan's one-of-a-kind album."
-    },
-    {
-      "id": "d-cinema-whalefall",
-      "title": "Whalefall",
-      "platform": "cinema",
-      "type": "film",
-      "date": "2026-10-16",
-      "blurb": "Austin Abrams is a diver swallowed by a sperm whale with an hour to escape."
-    },
-    {
-      "id": "d-alibi-dark-winds-season-4",
-      "title": "Dark Winds — Season 4",
-      "platform": "alibi",
-      "type": "tv",
-      "date": "2026-10-17",
-      "blurb": "1971 Navajo police investigate a double murder."
-    },
-    {
-      "id": "d-skyatlantic-crystal-lake",
-      "title": "Crystal Lake",
-      "platform": "skyatlantic",
-      "type": "tv",
-      "date": "2026-10-19",
-      "blurb": "Friday the 13th prequel about Pamela Voorhees."
-    },
-    {
-      "id": "d-netflix-judge-john-deed",
-      "title": "Judge John Deed",
-      "platform": "netflix",
-      "type": "tv",
-      "date": "2026-10-19",
-      "blurb": "Martin Shaw as a maverick High Court judge (6 seasons)."
-    },
-    {
       "id": "d-netflix-cyberpunk-edgerunners-2",
       "title": "Cyberpunk: Edgerunners 2",
       "platform": "netflix",
@@ -985,7 +817,7 @@
       "platform": "iplayer",
       "type": "tv",
       "date": "2026-11",
-      "blurb": "BBC natural history series returns to the oceans (month only)."
+      "blurb": "BBC One nature series."
     },
     {
       "id": "d-iplayer-cunk-on-cinema",
@@ -994,6 +826,22 @@
       "type": "tv",
       "date": "2026-11",
       "blurb": "Diane Morgan's Philomena Cunk on the history of film."
+    },
+    {
+      "id": "d-disney-family-guy-the-peter-clause",
+      "title": "Family Guy: The Peter Clause",
+      "platform": "disney",
+      "type": "tv",
+      "date": "2026-11",
+      "blurb": "Festive special; Peter competes to become town Santa."
+    },
+    {
+      "id": "d-cinema-hexed",
+      "title": "Hexed",
+      "platform": "cinema",
+      "type": "film",
+      "date": "2026-11",
+      "blurb": "Disney animation about impulsive teen Billie and magic; voices of Hailee Steinfeld, Rashida Jones, Stephen Fry."
     },
     {
       "id": "d-itv-i-m-a-celebrity-get-me-out-of-here",
@@ -1034,6 +882,14 @@
       "type": "tv",
       "date": "2026-11",
       "blurb": "Ella Purnell in the adaptation of C.J. Skuse's novel."
+    },
+    {
+      "id": "d-skyone-sweetpea-season-2",
+      "title": "Sweetpea — Season 2",
+      "platform": "skyone",
+      "type": "tv",
+      "date": "2026-11",
+      "blurb": "Returns with Ella Purnell, Tamsin Greig and Rish Shah."
     },
     {
       "id": "d-skyatlantic-the-good-daughter",
@@ -1097,7 +953,7 @@
       "platform": "disney",
       "type": "tv",
       "date": "2026-11-04",
-      "blurb": "The lawyers of Grant, Ronson & Greene return for more scandals and secrets."
+      "blurb": "Ryan Murphy legal drama with Kim Kardashian, Naomi Watts, Sarah Paulson, Glenn Close."
     },
     {
       "id": "d-prime-the-greatest",
@@ -1116,6 +972,22 @@
       "blurb": "Lulu Wilson returns as Becky, now an undercover CIA field agent in Poland; with Neil Patrick Harris and Kate Siegel."
     },
     {
+      "id": "d-disney-visionquest",
+      "title": "VisionQuest",
+      "platform": "disney",
+      "type": "tv",
+      "date": "2026-11-04",
+      "blurb": "Marvel series; Vision on the run with a boy who may be his son."
+    },
+    {
+      "id": "d-cinema-wild-horse-nine",
+      "title": "Wild Horse Nine",
+      "platform": "cinema",
+      "type": "film",
+      "date": "2026-11-04",
+      "blurb": "Martin McDonagh thriller with John Malkovich and Sam Rockwell as CIA agents sent to Easter Island before the 1973 Chilean coup."
+    },
+    {
       "id": "d-u-a-remarkable-place-to-die-season-2",
       "title": "A Remarkable Place to Die — Season 2",
       "platform": "u",
@@ -1129,7 +1001,7 @@
       "platform": "netflix",
       "type": "tv",
       "date": "2026-11-05",
-      "blurb": "Keira Knightley and Ben Whishaw return as undercover spy Helen reunites with Sam while her husband nears Prime Minister."
+      "blurb": "Spy thriller returns with Keira Knightley and Ben Whishaw."
     },
     {
       "id": "d-disney-super-troopers-3",
@@ -1145,7 +1017,7 @@
       "platform": "cinema",
       "type": "film",
       "date": "2026-11-06",
-      "blurb": "Takashi Yamazaki's sequel to Godzilla Minus One, set two years after the attack as Japan rebuilds."
+      "blurb": "Takashi Yamazaki's follow-up to Godzilla Minus One, set two years after the monster's attack."
     },
     {
       "id": "d-cinema-i-play-rocky",
@@ -1153,7 +1025,7 @@
       "platform": "cinema",
       "type": "film",
       "date": "2026-11-06",
-      "blurb": "Anthony Ippolito plays a young Sylvester Stallone during the making of Rocky; Peter Farrelly directs."
+      "blurb": "Biographical drama with Anthony Ippolito as a young Sylvester Stallone fighting to make Rocky."
     },
     {
       "id": "d-cinema-merry-christmas-aubrey-flint",
@@ -1161,7 +1033,7 @@
       "platform": "cinema",
       "type": "film",
       "date": "2026-11-06",
-      "blurb": "John Bradley as a Christmas-hating recluse who directs A Christmas Carol at a retirement home; with Celia Imrie and Richard E. Grant."
+      "blurb": "John Bradley as a Christmas-hating recluse directing A Christmas Carol at a retirement home; with Celia Imrie and Richard E. Grant."
     },
     {
       "id": "d-netflix-possible-love",
@@ -1169,7 +1041,7 @@
       "platform": "netflix",
       "type": "film",
       "date": "2026-11-06",
-      "blurb": "Lee Chang-dong's Korean drama about two married couples confronting hidden desires."
+      "blurb": "Lee Chang-dong Korean drama; two couples confront desires while filming a documentary."
     },
     {
       "id": "d-iplayer-return-to-paradise-season-3",
@@ -1185,7 +1057,7 @@
       "platform": "prime",
       "type": "tv",
       "date": "2026-11-06",
-      "blurb": "Hitwoman Julie and Edward reluctantly team up against Spain's corrupt underworld."
+      "blurb": "Keeley Hawes and Freddie Highmore are pulled back together to take down Spain's corrupt underworld."
     },
     {
       "id": "d-cinema-the-cat-in-the-hat",
@@ -1202,6 +1074,14 @@
       "type": "tv",
       "date": "2026-11-08",
       "blurb": "Detective Hudson and former police K9 Rex return (U&Alibi)."
+    },
+    {
+      "id": "d-netflix-misty-green",
+      "title": "Misty Green",
+      "platform": "netflix",
+      "type": "film",
+      "date": "2026-11-09",
+      "blurb": "Rosalind Eleazar and Adam Driver; an actress fights to stay relevant."
     },
     {
       "id": "d-netflix-avedon",
@@ -1237,11 +1117,11 @@
     },
     {
       "id": "d-disney-rivals-season-2-part-2",
-      "title": "Rivals — Season 2, Part 2",
+      "title": "Rivals — Season 2 Part 2",
       "platform": "disney",
       "type": "tv",
       "date": "2026-11-11",
-      "blurb": "David Tennant and Aidan Turner in the 1980s Cotswolds TV-and-politics saga: Tony Baddingham vs Declan O'Hara."
+      "blurb": "Rutshire franchise war continues with Rupert Campbell-Black and Tony Baddingham."
     },
     {
       "id": "d-netflix-the-body-season-1",
@@ -1265,7 +1145,7 @@
       "platform": "prime",
       "type": "tv",
       "date": "2026-11-11",
-      "blurb": "Five years after the fall of Eregion, Sauron's armies threaten Middle-earth."
+      "blurb": "Sauron's armies conquer Middle-earth and the free peoples must unite."
     },
     {
       "id": "d-netflix-the-empress-season-3",
@@ -1273,7 +1153,7 @@
       "platform": "netflix",
       "type": "tv",
       "date": "2026-11-12",
-      "blurb": "Final season of the German historical drama about Empress Elisabeth, with Devrim Lingnau and Philip Froissant."
+      "blurb": "Final season; Devrim Lingnau and Philip Froissant, Empress Elisabeth's decline."
     },
     {
       "id": "d-skyatlantic-the-good-daughter-season-1",
@@ -1289,7 +1169,7 @@
       "platform": "cinema",
       "type": "film",
       "date": "2026-11-13",
-      "blurb": "Ti West's gothic Christmas Carol reimagining with Johnny Depp as Scrooge, plus Rupert Grint and Daisy Ridley."
+      "blurb": "Johnny Depp as Scrooge in Ti West's gothic take on A Christmas Carol; Rupert Grint, Daisy Ridley, Ian McKellen."
     },
     {
       "id": "d-cinema-ebenezer-a-christmas-carol",
@@ -1305,7 +1185,7 @@
       "platform": "cinema",
       "type": "film",
       "date": "2026-11-13",
-      "blurb": "Cristian Mungiu's drama with Sebastian Stan and Renate Reinsve as a couple whose beliefs draw child protection authorities in Norway."
+      "blurb": "Cristian Mungiu drama; Sebastian Stan and Renate Reinsve as a couple whose strict beliefs draw child-protection authorities."
     },
     {
       "id": "d-netflix-heartland",
@@ -1313,7 +1193,7 @@
       "platform": "netflix",
       "type": "film",
       "date": "2026-11-13",
-      "blurb": "Crime thriller written and directed by Shana Feste, with Jessica Chastain as a country star searching for her missing niece."
+      "blurb": "Jessica Chastain as a reclusive country legend searching for her missing niece; dir. Shana Feste."
     },
     {
       "id": "d-netflix-murder-in-galicia",
@@ -1329,7 +1209,7 @@
       "platform": "cinema",
       "type": "film",
       "date": "2026-11-13",
-      "blurb": "Cynthia Erivo as a criminal defence barrister whose faith in the justice system is tested; adapted from Suzie Miller's play."
+      "blurb": "Cynthia Erivo as a criminal defence barrister whose faith in the justice system is shaken; from Suzie Miller's play."
     },
     {
       "id": "d-cinema-the-great-beyond",
@@ -1361,7 +1241,7 @@
       "platform": "prime",
       "type": "tv",
       "date": "2026-11-15",
-      "blurb": "Season six covers the final day of Jesus of Nazareth."
+      "blurb": "The final day of Jesus's life."
     },
     {
       "id": "d-netflix-gentle-monster",
@@ -1393,7 +1273,7 @@
       "platform": "disney",
       "type": "tv",
       "date": "2026-11-18",
-      "blurb": "Historical drama of scheming in 1814 Vienna as Europe's rulers meet."
+      "blurb": "1814 Congress of Vienna intrigue; Wilhelmine von Sagan and Talleyrand's political scheming."
     },
     {
       "id": "d-netflix-the-altruists",
@@ -1409,7 +1289,7 @@
       "platform": "cinema",
       "type": "film",
       "date": "2026-11-20",
-      "blurb": "Anton Corbijn's thriller with Helen Mirren as Patricia Highsmith, pressed to write another Ripley novel."
+      "blurb": "Helen Mirren as Patricia Highsmith, pressed to write another Ripley novel; dir. Anton Corbijn."
     },
     {
       "id": "d-disney-percy-jackson-and-the-olympians-season-3",
@@ -1417,7 +1297,7 @@
       "platform": "disney",
       "type": "tv",
       "date": "2026-11-20",
-      "blurb": "Based on The Titan's Curse; Percy must rescue Annabeth after she is captured by Kronos's forces."
+      "blurb": "Percy rescues Annabeth after Kronos captures her, based on The Titan's Curse."
     },
     {
       "id": "d-netflix-steps",
@@ -1425,7 +1305,7 @@
       "platform": "netflix",
       "type": "film",
       "date": "2026-11-20",
-      "blurb": "Animated children's film with Ali Wong voicing a stepsister who must help save the kingdom."
+      "blurb": "Animated film with Ali Wong as Lilith, Cinderella's stepsister."
     },
     {
       "id": "d-netflix-the-blue-road",
@@ -1441,7 +1321,7 @@
       "platform": "cinema",
       "type": "film",
       "date": "2026-11-20",
-      "blurb": "Prequel following a young Haymitch Abernathy in the 50th Hunger Games; with Elle Fanning and Ralph Fiennes."
+      "blurb": "Prequel with a young Haymitch Abernathy picked for the 50th Games; Elle Fanning, Ralph Fiennes, Jesse Plemons."
     },
     {
       "id": "d-cinema-you-can-see-everything",
@@ -1457,7 +1337,7 @@
       "platform": "cinema",
       "type": "film",
       "date": "2026-11-20",
-      "blurb": "Mahershala Ali as a religious hitman balancing fatherhood and grief; with John Cho."
+      "blurb": "Mahershala Ali as a religious hitman balancing fatherhood, grief and violent work."
     },
     {
       "id": "d-prime-blade-runner-2099",
@@ -1465,7 +1345,7 @@
       "platform": "prime",
       "type": "tv",
       "date": "2026-11-25",
-      "blurb": "Set 50 years after Blade Runner 2049, a fugitive Blade Runner hunts a runaway who holds a city-collapsing truth."
+      "blurb": "Fifty years after Blade Runner 2049, a fugitive poses as a Blade Runner and partners with a dying replicant."
     },
     {
       "id": "d-cinema-focker-in-law",
@@ -1473,7 +1353,7 @@
       "platform": "cinema",
       "type": "film",
       "date": "2026-11-25",
-      "blurb": "Meet the Parents sequel with Ben Stiller and Robert De Niro; Ariana Grande joins."
+      "blurb": "Ben Stiller and Robert De Niro return in the Meet the Parents series; Ariana Grande joins."
     },
     {
       "id": "d-cinema-the-further-mis-adventures-of-cliff-boot",
@@ -1489,7 +1369,7 @@
       "platform": "netflix",
       "type": "film",
       "date": "2026-11-25",
-      "blurb": "Biographical war drama with Bill Skarsgård and Ray Nicholson about a football game before the invasion of Okinawa."
+      "blurb": "WWII drama with Bill Skarsgård and Ray Nicholson about a Marines football game before Okinawa."
     },
     {
       "id": "d-disney-tracker-season-4",
@@ -1497,7 +1377,7 @@
       "platform": "disney",
       "type": "tv",
       "date": "2026-11-25",
-      "blurb": "Lone-wolf survivalist Colter tracks missing people for rewards."
+      "blurb": "Justin Hartley as Colter Shaw, a tracker who finds missing people."
     },
     {
       "id": "d-netflix-the-hunting-wives-season-2",
@@ -1513,7 +1393,7 @@
       "platform": "prime",
       "type": "tv",
       "date": "2026-11-27",
-      "blurb": "Alan Carr and comics road-test popular bucket list activities."
+      "blurb": "Alan Carr sends comics including Jack Dee, Tom Allen and Joanne McNally to test bucket-list activities."
     },
     {
       "id": "d-cinema-disney-s-hexed",
@@ -1522,14 +1402,6 @@
       "type": "film",
       "date": "2026-11-27",
       "blurb": "Disney's Thanksgiving animated release."
-    },
-    {
-      "id": "d-cinema-hexed",
-      "title": "Hexed",
-      "platform": "cinema",
-      "type": "film",
-      "date": "2026-11-27",
-      "blurb": "Walt Disney Animation's fantasy comedy with Hailee Steinfeld as a teenager who discovers magical powers, with Rashida Jones and Stephen Fry."
     },
     {
       "id": "d-disney-mickey-s-home-alone",
@@ -1545,23 +1417,23 @@
       "platform": "cinema",
       "type": "film",
       "date": "2026-11-27",
-      "blurb": "Andrey Zvyagintsev's psychological drama about a company director whose work and marriage collapse."
+      "blurb": "Andrey Zvyagintsev psychological drama about a company director whose work and marriage collapse."
+    },
+    {
+      "id": "d-netflix-tyson-fury",
+      "title": "TYSON FURY",
+      "platform": "netflix",
+      "type": "film",
+      "date": "2026-11-27",
+      "blurb": "Documentary on boxer Tyson Fury."
     },
     {
       "id": "d-netflix-the-hunchback-soul-of-paris",
       "title": "The Hunchback, Soul of Paris",
       "platform": "netflix",
-      "type": "tv",
+      "type": "film",
       "date": "2026-11-27",
-      "blurb": "French historical drama with Vincent Cassel and Daphné Patakia, set in 1830s Paris."
-    },
-    {
-      "id": "d-netflix-tyson-fury",
-      "title": "Tyson Fury",
-      "platform": "netflix",
-      "type": "tv",
-      "date": "2026-11-27",
-      "blurb": "Sports documentary on boxer Tyson Fury."
+      "blurb": "Vincent Cassel and Daphné Patakia in 1830s Paris."
     },
     {
       "id": "d-u-art-detectives-christmas-special",
@@ -1585,15 +1457,7 @@
       "platform": "alibi",
       "type": "tv",
       "date": "2026-12",
-      "blurb": "Two-part Christmas special (U&Alibi)."
-    },
-    {
-      "id": "d-iplayer-call-the-midwife-sisters-in-arms",
-      "title": "Call The Midwife: Sisters In Arms",
-      "platform": "iplayer",
-      "type": "tv",
-      "date": "2026-12",
-      "blurb": "Three-part wartime Poplar prequel with younger Sister Monica Joan, Julienne and Evangelina."
+      "blurb": "Two-part Christmas special; Mark Gatiss and Polly Walker confirmed for the series."
     },
     {
       "id": "d-iplayer-ludwig-christmas-special",
@@ -1653,11 +1517,11 @@
     },
     {
       "id": "d-iplayer-the-other-bennet-sister-christmas-specia",
-      "title": "The Other Bennet Sister — Christmas Special",
+      "title": "The Other Bennet Sister — Christmas special",
       "platform": "iplayer",
       "type": "tv",
       "date": "2026-12",
-      "blurb": "Mary Bennet's story continues with the returning cast (BBC One/BritBox; date TBC)."
+      "blurb": "Festive special on BBC One and BritBox; exact date to be announced."
     },
     {
       "id": "d-cinema-werwulf",
@@ -1705,7 +1569,7 @@
       "platform": "cinema",
       "type": "film",
       "date": "2026-12-04",
-      "blurb": "Sequel to the Christmas action comedy (Universal)."
+      "blurb": "Sequel to the festive action-comedy (Universal)."
     },
     {
       "id": "d-disney-only-murders-in-the-building-season-6",
@@ -1737,7 +1601,7 @@
       "platform": "netflix",
       "type": "film",
       "date": "2026-12-11",
-      "blurb": "Animated feature starring Will Sharpe and Stephanie Hsu."
+      "blurb": "Animated romance from AJ Dungo's graphic novel; voices of Will Sharpe and Stephanie Hsu."
     },
     {
       "id": "d-cinema-jumanji-3",
@@ -1745,7 +1609,7 @@
       "platform": "cinema",
       "type": "film",
       "date": "2026-12-11",
-      "blurb": "Third film in the modern Jumanji series (Sony)."
+      "blurb": "Third Jumanji instalment (Sony)."
     },
     {
       "id": "d-cinema-avengers-doomsday",
@@ -1753,7 +1617,7 @@
       "platform": "cinema",
       "type": "film",
       "date": "2026-12-18",
-      "blurb": "Marvel's Avengers instalment (Disney)."
+      "blurb": "Marvel's Avengers film (Disney)."
     },
     {
       "id": "d-cinema-dune-part-three",
@@ -1761,7 +1625,7 @@
       "platform": "cinema",
       "type": "film",
       "date": "2026-12-18",
-      "blurb": "Concluding part of Denis Villeneuve's Dune trilogy (Warner Bros)."
+      "blurb": "Concluding part of Denis Villeneuve's Dune saga (Warner Bros)."
     },
     {
       "id": "d-cinema-ice-age-boiling-point",
@@ -1769,7 +1633,7 @@
       "platform": "cinema",
       "type": "film",
       "date": "2026-12-18",
-      "blurb": "New Ice Age animated adventure (Disney)."
+      "blurb": "New Ice Age animated film (Disney)."
     },
     {
       "id": "d-netflix-ray-gunn",
@@ -1785,7 +1649,7 @@
       "platform": "cinema",
       "type": "film",
       "date": "2026-12-23",
-      "blurb": "Third animated Angry Birds film (Paramount)."
+      "blurb": "Third Angry Birds film (Paramount)."
     },
     {
       "id": "d-netflix-emily-in-paris-season-6",
@@ -1794,6 +1658,14 @@
       "type": "tv",
       "date": "2026-12-24",
       "blurb": "Lily Collins dramedy reaches its final season."
+    },
+    {
+      "id": "d-iplayer-call-the-midwife-sisters-in-arms",
+      "title": "Call the Midwife: Sisters in Arms",
+      "platform": "iplayer",
+      "type": "tv",
+      "date": "2026-12-25",
+      "blurb": "Three-part prequel in the BBC One festive slot."
     },
     {
       "id": "d-iplayer-death-in-paradise-season-16",
