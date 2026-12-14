@@ -1,0 +1,842 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Long Gallery">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0D1B3E">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="icon" href="./icon-192.png">
+<title>Long Gallery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap">
+</head>
+<body>
+<style>
+/* ══════════════════════ ESTATE CHROME ══════════════════════ (as the Larder) */
+.estate-strip{display:flex;align-items:center;gap:9px;padding:9px 16px 8px;background:#0D1B3E;
+  padding-top:calc(9px + env(safe-area-inset-top,0px))}
+.estate-strip .em-house{height:13px;width:auto;flex:none;opacity:1}
+.estate-strip .em-dept{font-family:Montserrat,-apple-system,Helvetica,Arial,sans-serif;font-size:9px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#C4F000;line-height:1}
+
+/* ══════════════════════ TOKENS ══════════════════════
+   Estate palette. Navy ground; lime as fill only — never body text. */
+:root{
+  --bg:#0D1B3E; --panel:#12224A; --line:#1A3A6B; --line2:#24467E;
+  --fg:#FFFFFF; --ink-2:#D6DEEE; --muted:#9FB0CE; --faint:#6E82A8;
+  --lime:#C4F000; --ink:#0D1B3E; --warn:#F2B23C; --err:#FF7A6E; --data:#7FB6F0;
+  --font:"Montserrat","Helvetica Neue",Arial,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);font-size:15px;line-height:1.4;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;overflow-x:hidden}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--data);outline-offset:2px;border-radius:6px}
+.wrap{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:12px;
+  padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px));padding-block:8px calc(28px + env(safe-area-inset-bottom,0px))}
+.bar{display:flex;align-items:center;gap:8px}
+.brand{font-weight:800;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-right:auto;white-space:nowrap}
+.sync-pill{font-size:10.5px;color:var(--muted);border:1px solid var(--line2);border-radius:999px;padding:3px 9px;background:transparent;white-space:nowrap}
+.sync-pill.bad{color:var(--err);border-color:var(--err)}
+.tabs{display:flex;gap:2px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px}
+.tabs button{border:0;background:transparent;padding:6px 11px;border-radius:999px;font-size:12.5px;font-weight:600;color:var(--muted)}
+.tabs button[aria-selected="true"]{background:var(--line2);color:var(--fg)}
+.status{font-size:13px;color:var(--err);min-height:0}
+.status:empty{display:none}
+section{display:flex;flex-direction:column;gap:12px}
+
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.kicker{font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.title{font-size:22px;font-weight:800;line-height:1.15;text-wrap:balance}
+.title span{font-weight:500;color:var(--muted);font-size:16px}
+.big{font-size:20px;font-weight:800}
+.muted{color:var(--muted);font-size:13px}
+.hint{color:var(--faint);font-size:12px}
+.wk{font-size:19px;font-weight:700;font-variant-numeric:tabular-nums}
+.row-b{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.exlist{margin:2px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:3px;font-weight:600}
+.exlist span{color:var(--muted);font-weight:500;font-size:12.5px;font-variant-numeric:tabular-nums}
+.seg{display:flex;background:var(--bg);border:1px solid var(--line2);border-radius:12px;padding:3px;gap:3px}
+.seg button{flex:1;border:0;background:transparent;border-radius:9px;padding:10px;font-weight:700;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--line2);color:var(--fg)}
+.go-btn{border:0;background:var(--lime);color:var(--ink);font-weight:800;font-size:17px;border-radius:14px;padding:17px 14px;width:100%;letter-spacing:.01em}
+.go-btn:active{transform:translateY(1px)}
+.alt{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btn{border:1px solid var(--line2);background:var(--line);border-radius:10px;padding:10px 12px;font-size:13.5px;font-weight:600}
+.btn.pri{border-color:var(--lime);background:transparent;color:var(--fg);box-shadow:inset 0 0 0 1px var(--lime)}
+.btn.danger{border-color:var(--err);color:var(--err);background:transparent}
+.btn[disabled]{opacity:.4}
+.link{background:none;border:0;padding:4px 0;color:var(--muted);text-decoration:underline;text-underline-offset:3px;font-size:13px;align-self:flex-start}
+.dots{display:flex;gap:7px}
+.dots i{width:16px;height:16px;border-radius:50%;border:2px solid var(--line2)}
+.dots i.on{background:var(--lime);border-color:var(--lime)}
+.inline{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.num-in{width:96px;background:var(--bg);border:1px solid var(--line2);border-radius:10px;padding:10px;font-size:16px}
+.spark{width:100%;height:60px}
+.spark polyline{fill:none;stroke:var(--data);stroke-width:2;vector-effect:non-scaling-stroke}
+.spark circle{fill:var(--data)}
+.done-card{border-color:var(--lime)}
+
+/* ── session ── */
+body.in-session .estate-strip{display:none}
+.s-top{display:flex;align-items:center;gap:10px;padding-top:env(safe-area-inset-top,0px);position:sticky;top:0;background:var(--bg);z-index:2;padding-block:8px}
+.icon{width:40px;height:40px;border-radius:10px;border:1px solid var(--line2);background:var(--panel);font-size:22px;line-height:1}
+.icon[disabled]{opacity:.3}
+.s-mid{flex:1;min-width:0}
+.s-phase{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.s-prog{height:4px;background:var(--line);border-radius:4px;margin-top:5px;overflow:hidden}
+.s-prog i{display:block;height:100%;background:var(--lime)}
+.s-clock{font-variant-numeric:tabular-nums;font-weight:700;color:var(--muted);font-size:14px}
+.ex-name{font-size:26px;font-weight:800;margin:4px 0 0;line-height:1.1;text-wrap:balance}
+.fig-wrap{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:6px}
+.fig{width:100%;height:auto;display:block;max-height:42vh}
+.fg-near,.fg-far{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:3.2}
+.fg-near{stroke:#fff}.fg-far{stroke:var(--faint)}
+.fg-head{fill:var(--panel);stroke:#fff;stroke-width:3.2}
+.fg-kit{fill:var(--lime)}.fg-kbh{fill:none;stroke:var(--lime);stroke-width:2.2}
+.fg-prop{fill:var(--line);stroke:var(--muted);stroke-width:1.2}
+.fg-wall{stroke:var(--muted);stroke-width:2.4}.fg-floor{stroke:var(--line2);stroke-width:1.6}
+.cues{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:5px;font-size:15px;color:var(--ink-2)}
+.demo{color:var(--data);font-size:13.5px;font-weight:600;text-decoration:none}
+.do{gap:12px}
+.target{font-size:20px;font-weight:800}
+.sugg{font-size:14px;color:var(--ink-2);border-left:3px solid var(--data);padding:2px 0 2px 10px}
+.done-sets{display:flex;flex-wrap:wrap;gap:6px}
+.done-sets span{font-size:12.5px;font-weight:600;background:var(--line);border-radius:999px;padding:4px 10px;font-variant-numeric:tabular-nums}
+.setno{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.stepper{display:grid;grid-template-columns:64px 1fr 64px;align-items:center;gap:8px}
+.stepper button{height:58px;border-radius:14px;border:1px solid var(--line2);background:var(--line);font-size:28px;font-weight:600;line-height:1}
+.stepper div{text-align:center;display:flex;flex-direction:column}
+.stepper b{font-size:30px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1}
+.stepper small{font-size:11.5px;color:var(--muted)}
+.rest{font-size:14px;color:var(--muted);text-align:center}
+.rest b{color:var(--fg);font-variant-numeric:tabular-nums}
+.skip{align-self:center}
+.hold{display:flex;align-items:center;gap:14px;justify-content:center;flex-wrap:wrap}
+.ring{--p:0;width:118px;height:118px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:radial-gradient(closest-side,var(--panel) 80%,transparent 81%),conic-gradient(var(--data) calc(var(--p)*360deg),var(--line) 0)}
+.ring.hit{background:radial-gradient(closest-side,var(--panel) 80%,transparent 81%),conic-gradient(var(--lime) calc(var(--p)*360deg),var(--line) 0)}
+.ring span{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums}
+.ring small{font-size:11px;color:var(--muted)}
+.warn-card{border-color:var(--warn)}
+
+/* ── history ── */
+.bars{position:relative;display:grid;grid-template-columns:repeat(8,1fr);gap:6px;height:120px;align-items:end}
+.bar-c{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px}
+.bar-v{width:100%;max-width:30px;background:var(--data);border-radius:6px 6px 2px 2px;position:relative;min-height:2px}
+.bar-v span{position:absolute;top:-17px;left:0;right:0;text-align:center;font-size:11px;font-weight:700}
+.bar-c small{font-size:9.5px;color:var(--muted);white-space:nowrap}
+.goal{position:absolute;left:0;right:0;border-top:1.5px dashed var(--lime);pointer-events:none}
+.hrow{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:5px 0;border-bottom:1px solid var(--line)}
+.hrow em{font-style:normal;color:var(--muted);font-size:11.5px}
+.hrow b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.srow{display:grid;grid-template-columns:1.1fr .7fr 1fr;gap:8px;text-align:left;border:0;border-bottom:1px solid var(--line);background:transparent;padding:10px 0;font-size:13.5px;font-weight:600}
+.sdetail{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--ink-2);padding:4px 0 10px}
+.fld{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted)}
+.fld input{background:var(--bg);border:1px solid var(--line2);border-radius:10px;padding:10px;font-size:16px;color:var(--fg)}
+.sync-row{display:flex;align-items:center;gap:8px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--faint)}.dot.go{background:var(--lime)}.dot.warn{background:var(--warn)}.dot.stop{background:var(--err)}
+.about p{margin:0;font-size:13.5px;color:var(--ink-2)}
+</style>
+<div class="estate-strip" aria-hidden="true"><img class="em-house" alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQQAAABGCAMAAAAdMRrrAAADAFBMVEUAAAD///8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABnduxjAAAAAXRSTlMAQObYZgAAAmlJREFUeNrtmtt2hCAMRU/+/6fbNZ2qQLgkBARNXuoqKrDnkAsIzDAikPgZ1VPLGn1MA4FeD4EcgkN4FASyMUewNwYyNUewGQYaA+CLYRMYNN4cwpNSh0cbkUvh4xivTowuYD7FZIgqxHZxrVmegPuETZTgEBzCCQGJR0D6j8N3INeSe9smEMAMuzbV9pbdlECIE19kLriW8O9VNG9RAh6nBKBHCdhRCR4d9ofAdSHqdikI/M3VVzwLQmbocyEc5RSCQBeGPYpuOc6e4rdgTwivVsIyeQJ/b+UVJuzt8gT05gkaMRk55GWUoFlTFgsx+9vNV4LGs9i4o3WUoPGvRk45O4/ZEBRhRh+a6NwcpXkhMupVG6pV0T2YOhEyB2WjIRShiLIVVYYTbqvTPRCqU5I/Ixx4LfLMF0LYkBkeci0D8tx7lTCvNh/Q/f27DfQwgwabso9vdfL/iu/lvHkGfV99QQeEwgXFJyh0hMggOKWJTz1ZCvZ6BMnS2eG17z8a3KFPevoTtKHOLz07qEGg1pMVtOSS1AABAQTZKhmrhLbjJU1CXYHQqwTGSyTLbXkI7HcNBfcGVRSyWg40bTmYRgdbx6ht2QCCMLVRV5EO4WkQsAgE0xDZmtgqc/f2EFmaFRcimaBZhaDOepHRoYwhQyYuqJMfksoQZEpgqnXBl44o4Omp/sZBSLTFVKxCIaCmEU3VHFdX8uXQVbOLV4MRBHYg86IDy6B1OZQhyNYBc/o4ZT8BXQxqELopTIHQyUB1MiShcAcE8dae2R5hbURjdyXHfOOFV5pDYFTrEByCQ3gzhMVClUNwCL/2A4cGHxiWr8/FAAAAAElFTkSuQmCC"><span class="em-dept">Of the Estate</span></div>
+<div class="wrap">
+  <div class="bar" id="bar">
+    <div class="brand">Long Gallery</div>
+    <button class="sync-pill" id="syncPill" data-tab="settings"></button>
+    <div class="tabs" role="tablist">
+      <button role="tab" data-tab="today" aria-selected="true">Today</button>
+      <button role="tab" data-tab="history" aria-selected="false">History</button>
+      <button role="tab" data-tab="settings" aria-selected="false" aria-label="Settings">⚙︎</button>
+    </div>
+  </div>
+  <div class="status" id="status" role="status"></div>
+  <section id="v-today"></section>
+  <section id="v-history" hidden></section>
+  <section id="v-settings" hidden></section>
+  <section id="v-session" hidden></section>
+</div>
+<script>
+/* ══════════════ FIGURES ══════════════
+   Every exercise is drawn from joint angles, side view, facing right. Angles are absolute:
+   0 = pointing straight down, 90 = forward (right), 180 = straight up, -90 = back (left).
+   A pose: t torso (hip→shoulder), h head (defaults to torso), c spine curve, a/b near/far arm
+   [upper, lower], l/m near/far leg [thigh, shin], f1/f2 foot angle (default 90 = flat).
+   The figure tweens start→end so the movement plays, with one point (anchor) held still. */
+var FIG = (function () {
+  var L = { torso: 28, neck: 3, head: 6, ua: 14, fa: 13, th: 18, sh: 18, ft: 6 };
+  var FLOOR = 94, W = 120;
+  function dir(a) { var r = a * Math.PI / 180; return [Math.sin(r), Math.cos(r)]; }
+  function add(p, a, len) { var d = dir(a); return [p[0] + d[0] * len, p[1] + d[1] * len]; }
+  function pts(P) {
+    var o = {}, H = [0, 0];
+    o.H = H;
+    o.S = add(H, P.t, L.torso);
+    o.Hd = add(o.S, P.h == null ? P.t : P.h, L.neck + L.head);
+    o.E1 = add(o.S, P.a[0], L.ua); o.W1 = add(o.E1, P.a[1], L.fa);
+    o.E2 = add(o.S, P.b[0], L.ua); o.W2 = add(o.E2, P.b[1], L.fa);
+    o.K1 = add(H, P.l[0], L.th); o.A1 = add(o.K1, P.l[1], L.sh); o.T1 = add(o.A1, P.f1 == null ? 90 : P.f1, L.ft);
+    o.K2 = add(H, P.m[0], L.th); o.A2 = add(o.K2, P.m[1], L.sh); o.T2 = add(o.A2, P.f2 == null ? 90 : P.f2, L.ft);
+    return o;
+  }
+  function shift(o, dx, dy) { var r = {}; for (var k in o) r[k] = [o[k][0] + dx, o[k][1] + dy]; return r; }
+  function lerp(a, b, k) { return a + (b - a) * k; }
+  function mix(P, Q, k) {
+    if (k <= 0) return P; if (k >= 1) return Q;
+    var R = { t: lerp(P.t, Q.t, k), c: lerp(P.c || 0, Q.c || 0, k),
+      h: lerp(P.h == null ? P.t : P.h, Q.h == null ? Q.t : Q.h, k),
+      f1: lerp(P.f1 == null ? 90 : P.f1, Q.f1 == null ? 90 : Q.f1, k),
+      f2: lerp(P.f2 == null ? 90 : P.f2, Q.f2 == null ? 90 : Q.f2, k) };
+    ["a", "b", "l", "m"].forEach(function (s) { R[s] = [lerp(P[s][0], Q[s][0], k), lerp(P[s][1], Q[s][1], k)]; });
+    return R;
+  }
+  /* lowest point a pose touches, including a carried kettlebell */
+  function lowest(o, ex) {
+    var y = Math.max(o.A1[1], o.A2[1], o.T1[1], o.T2[1], o.K1[1], o.K2[1], o.W1[1], o.W2[1], o.E1[1], o.E2[1], o.H[1], o.S[1], o.Hd[1] + L.head);
+    (ex.carry || []).forEach(function (c) { if (c.type === "kb") y = Math.max(y, o[c.at][1] + 12); if (c.type === "db") y = Math.max(y, o[c.at][1] + 3.5); });
+    return y + 1.6;
+  }
+  /* Lay the figure out once: ground the start pose, fix the anchor, centre the whole movement. */
+  function layout(ex) {
+    if (ex._lay) return ex._lay;
+    var s = pts(ex.start), dy;
+    if (ex.ground) dy = FLOOR - ex.ground.h - s[ex.ground.pt][1] - 1.6;
+    else dy = FLOOR - lowest(s, ex);
+    s = shift(s, 0, dy);
+    var anchor = ex.anchor || "ground", aw = anchor === "ground" ? null : s[anchor].slice();
+    function frame(k) {
+      var o = pts(mix(ex.start, ex.end || ex.start, k));
+      if (aw) return shift(o, aw[0] - o[anchor][0], aw[1] - o[anchor][1]);
+      return shift(o, s.H[0] - o.H[0], FLOOR - lowest(o, ex));
+    }
+    var minx = 1e9, maxx = -1e9, miny = 1e9;
+    [0, 0.5, 1].forEach(function (k) { var o = frame(k); for (var p in o) { minx = Math.min(minx, o[p][0] - (p === "Hd" ? L.head : 0)); maxx = Math.max(maxx, o[p][0] + (p === "Hd" ? L.head : 0)); miny = Math.min(miny, o[p][1] - (p === "Hd" ? L.head : 0)); } });
+    var props = (ex.props || []).map(function (p) {
+      var q = { type: p.type, w: p.w || 20 };
+      q.x = (p.x ? s[p.x][0] : 0) + (p.dx || 0);
+      if (p.type === "box") { q.top = p.top ? s[p.top][1] + (p.dtop || 0) : FLOOR - p.h; }
+      minx = Math.min(minx, q.x - q.w / 2); maxx = Math.max(maxx, q.x + q.w / 2);
+      return q;
+    });
+    var span = maxx - minx, sc = Math.min(1, 108 / span), cx = (minx + maxx) / 2;
+    ex._lay = { frame: frame, props: props, cx: cx, sc: sc, top: miny };
+    return ex._lay;
+  }
+  function f(n) { return Math.round(n * 10) / 10; }
+  function line(a, b, cls) { return '<line class="' + cls + '" x1="' + f(a[0]) + '" y1="' + f(a[1]) + '" x2="' + f(b[0]) + '" y2="' + f(b[1]) + '"/>'; }
+  function poly(ps, cls) { return '<polyline class="' + cls + '" points="' + ps.map(function (p) { return f(p[0]) + "," + f(p[1]); }).join(" ") + '"/>'; }
+  function body(ex, k) {
+    var lay = layout(ex), o = lay.frame(k), P = mix(ex.start, ex.end || ex.start, k), h = "";
+    // far limbs first, faint
+    h += poly([o.S, o.E2, o.W2], "fg-far") + poly([o.H, o.K2, o.A2, o.T2], "fg-far");
+    // torso (optionally curved for cat / cow)
+    var c = P.c || 0;
+    if (c) { var mx = (o.H[0] + o.S[0]) / 2, my = (o.H[1] + o.S[1]) / 2, dx = o.S[0] - o.H[0], dy = o.S[1] - o.H[1], ln = Math.sqrt(dx * dx + dy * dy) || 1;
+      h += '<path class="fg-near" d="M' + f(o.H[0]) + " " + f(o.H[1]) + " Q" + f(mx + (dy / ln) * c) + " " + f(my - (dx / ln) * c) + " " + f(o.S[0]) + " " + f(o.S[1]) + '"/>'; }
+    else h += line(o.H, o.S, "fg-near");
+    var nk = add(o.S, P.h == null ? P.t : P.h, L.neck);
+    h += line(o.S, nk, "fg-near") + '<circle class="fg-head" cx="' + f(o.Hd[0]) + '" cy="' + f(o.Hd[1]) + '" r="' + L.head + '"/>';
+    h += poly([o.H, o.K1, o.A1, o.T1], "fg-near") + poly([o.S, o.E1, o.W1], "fg-near");
+    (ex.carry || []).forEach(function (cr) {
+      var p = o[cr.at];
+      if (cr.type === "kb") h += '<path class="fg-kbh" d="M' + f(p[0] - 3) + " " + f(p[1] + 3) + " Q" + f(p[0]) + " " + f(p[1] - 2.5) + " " + f(p[0] + 3) + " " + f(p[1] + 3) + '"/><circle class="fg-kit" cx="' + f(p[0]) + '" cy="' + f(p[1] + 7) + '" r="5"/>';
+      if (cr.type === "db") h += '<rect class="fg-kit" x="' + f(p[0] - 5) + '" y="' + f(p[1] - 2.5) + '" width="10" height="5" rx="1.6"/>';
+    });
+    return h;
+  }
+  function svg(ex, k) {
+    var lay = layout(ex), h = "";
+    var tx = W / 2 - lay.cx * lay.sc, ty = FLOOR - FLOOR * lay.sc;
+    h += '<line class="fg-floor" x1="4" y1="' + (FLOOR + 1) + '" x2="116" y2="' + (FLOOR + 1) + '"/>';
+    h += '<g transform="translate(' + f(tx) + " " + f(ty) + ") scale(" + f(lay.sc * 100) / 100 + ')">';
+    lay.props.forEach(function (p) {
+      if (p.type === "box") h += '<rect class="fg-prop" x="' + f(p.x - p.w / 2) + '" y="' + f(p.top) + '" width="' + p.w + '" height="' + f(FLOOR - p.top) + '" rx="1.5"/>';
+      if (p.type === "wall") h += '<line class="fg-wall" x1="' + f(p.x) + '" y1="' + FLOOR + '" x2="' + f(p.x) + '" y2="14"/>';
+    });
+    h += '<g class="fg-body">' + body(ex, k) + "</g></g>";
+    return h;
+  }
+  function ease(x) { return x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; }
+  /* phase over a 3 s loop: move 1 s, hold .5 s, back 1 s, hold .5 s */
+  function phase(ms, ex) {
+    if (!ex.end) return 0;
+    var T = ex.slow ? 4400 : 3000, t = ms % T, m = T / 3, hd = T / 6;
+    if (t < m) return ease(t / m); if (t < m + hd) return 1; if (t < 2 * m + hd) return 1 - ease((t - m - hd) / m); return 0;
+  }
+  return { svg: svg, phase: phase };
+})();
+
+/* ══════════════ THE EXERCISES ══════════════
+   kind: reps (sets × reps, with load), time (sets × seconds, counted up), follow (warm-up / stretch:
+   do it, tap Done). load: kb kettlebell, db dumbbell(s), bw bodyweight. side: reps are each side. */
+var STAND = { t: 180, a: [0, 0], b: [0, 0], l: [0, 0], m: [0, 0] };
+function P(o) { var r = {}; for (var k in STAND) r[k] = STAND[k]; for (var j in o) r[j] = o[j]; return r; }
+var EX = {
+  /* ── warm-up ── */
+  march: { name: "March on the spot", kind: "follow", target: "60 seconds", hold: 60,
+    cues: ["Knees up to hip height if you can", "Swing the opposite arm", "Breathe steadily — this is just waking up"],
+    start: P({ a: [-30, 30], b: [35, 120], l: [80, 0], m: [0, 0] }), end: P({ a: [35, 120], b: [-30, 30], l: [0, 0], m: [80, 0] }) },
+  armswing: { name: "Arm swings", kind: "follow", target: "10 swings",
+    cues: ["Swing both arms up overhead, then down and back", "Easy, relaxed — no forcing at the top", "Soft knees"],
+    start: P({ a: [-35, -30], b: [-35, -30] }), end: P({ a: [165, 170], b: [165, 170] }) },
+  catcow: { name: "Cat–cow", kind: "follow", target: "8 slow rounds", slow: true, anchor: "K1",
+    cues: ["On hands and knees, hands under shoulders", "Round your back up and tuck your chin (cat)", "Then let the belly drop and look forward (cow)"],
+    start: P({ t: 90, c: 9, h: 25, a: [0, 0], b: [0, 0], l: [0, -90], m: [0, -90] }), end: P({ t: 90, c: -7, h: 140, a: [0, 0], b: [0, 0], l: [0, -90], m: [0, -90] }) },
+  hinge: { name: "Hip hinge", kind: "follow", target: "10 slow reps", anchor: "A1",
+    cues: ["Hands on hips, feet hip-width", "Push your bottom back towards the wall behind you", "Back stays flat; stand up by squeezing your bottom"],
+    start: P({ a: [-25, 110], b: [-25, 110] }), end: P({ t: 130, a: [-70, 60], b: [-70, 60], l: [18, -4], m: [18, -4] }) },
+  chairsquat: { name: "Squat to a chair", kind: "follow", target: "10 reps", anchor: "A1",
+    props: [{ type: "box", x: "A1", dx: -14, w: 18, h: 20 }],
+    cues: ["Stand in front of a chair, arms out in front", "Sit back until you just touch the chair", "Stand straight back up — don't flop down"],
+    start: P({ a: [90, 90], b: [90, 90] }), end: P({ t: 150, a: [95, 95], b: [95, 95], l: [80, -15], m: [80, -15] }) },
+
+  /* ── strength ── */
+  goblet: { name: "Goblet squat", kind: "reps", load: "kb", range: [8, 12], sets: 3, anchor: "A1",
+    carry: [{ type: "kb", at: "W1" }], def: { home: 14, gym: 12 },
+    cues: ["Hold the kettlebell by the horns at your chest", "Sit down between your heels, chest up", "Drive up through your whole foot"],
+    start: P({ a: [25, 165], b: [25, 165] }), end: P({ t: 155, a: [40, 170], b: [40, 170], l: [78, -22], m: [78, -22] }) },
+  pushup: { name: "Incline push-up", kind: "reps", load: "bw", range: [6, 12], sets: 3, anchor: "W1",
+    props: [{ type: "box", x: "W1", w: 22, top: "W1", dtop: 2 }], def: { home: 0, gym: 0 },
+    cues: ["Hands on a kitchen worktop or bench, body in one straight line", "Lower your chest to the edge, elbows angled back", "Push away. The lower the surface, the harder it gets"],
+    start: P({ t: 128, a: [22, 22], b: [22, 22], l: [-52, -52], m: [-52, -52], f1: 40, f2: 40 }),
+    end: P({ t: 122, a: [-30, 50], b: [-30, 50], l: [-58, -58], m: [-58, -58], f1: 40, f2: 40 }) },
+  row1: { name: "One-arm row", kind: "reps", load: "kb", side: true, range: [8, 12], sets: 3, anchor: "W2",
+    props: [{ type: "box", x: "W2", w: 26, top: "W2", dtop: 2 }], carry: [{ type: "kb", at: "W1" }], def: { home: 14, gym: 14 },
+    cues: ["One hand on a chair or bench, back flat", "Pull the weight up to your hip — elbow close to your side", "Lower it slowly. Do all reps one side, then swap"],
+    start: P({ t: 104, a: [0, 0], b: [40, 25], l: [12, -4], m: [-14, -6] }), end: P({ t: 104, a: [-72, 0], b: [40, 25], l: [12, -4], m: [-14, -6] }) },
+  bridge: { name: "Glute bridge", kind: "reps", load: "bw", range: [10, 15], sets: 3, anchor: "A1", def: { home: 0, gym: 0 },
+    cues: ["Lie on your back, knees bent, feet flat", "Squeeze your bottom and lift your hips until you're in a straight line", "Pause at the top, lower slowly. Add the kettlebell on your hips later"],
+    start: P({ t: -90, a: [90, 90], b: [90, 90], l: [138, 18], m: [138, 18] }), end: P({ t: -62, h: -90, a: [95, 95], b: [95, 95], l: [104, 12], m: [104, 12] }) },
+  deadbug: { name: "Dead bug", kind: "reps", load: "none", side: true, range: [6, 10], sets: 2, anchor: "H", slow: true,
+    cues: ["On your back, arms up to the ceiling, knees above hips", "Press your lower back into the floor and keep it there", "Slowly reach one arm back and the opposite leg out, then swap"],
+    start: P({ t: -90, a: [180, 180], b: [180, 180], l: [180, 90], m: [180, 90] }), end: P({ t: -90, a: [180, 180], b: [-110, -105], l: [100, 95], m: [180, 90] }) },
+  deadlift: { name: "Kettlebell deadlift", kind: "reps", load: "kb", range: [8, 12], sets: 3, anchor: "A1",
+    carry: [{ type: "kb", at: "W1" }], def: { home: 14, gym: 16 },
+    cues: ["Kettlebell between your feet, push your hips back to reach it", "Flat back, arms long, chest proud", "Stand up tall by driving your hips forward"],
+    start: P({ t: 128, a: [2, 2], b: [2, 2], l: [38, -12], m: [38, -12] }), end: P({ a: [4, 4], b: [4, 4] }) },
+  press: { name: "Seated shoulder press", kind: "reps", load: "db", range: [8, 12], sets: 3, anchor: "A1",
+    props: [{ type: "box", x: "H", dx: -3, w: 20, top: "H", dtop: 3 }], carry: [{ type: "db", at: "W1" }], def: { home: 5, gym: 6 },
+    cues: ["Sit tall, a dumbbell in each hand at shoulder height", "Press straight up until your arms are long", "Lower under control. Don't arch your back"],
+    start: P({ a: [25, 175], b: [25, 175], l: [90, 0], m: [90, 0] }), end: P({ a: [178, 178], b: [178, 178], l: [90, 0], m: [90, 0] }) },
+  split: { name: "Split squat", kind: "reps", load: "bw", side: true, range: [6, 10], sets: 3, anchor: "A1", def: { home: 0, gym: 0 },
+    cues: ["One foot forward, one back — hold a chair for balance if you need to", "Drop the back knee straight down towards the floor", "Push up through the front heel. All reps one side, then swap"],
+    start: P({ l: [14, 2], m: [-24, -24], f2: 40, a: [5, 5], b: [5, 5] }), end: P({ l: [88, 2], m: [-8, -85], f2: 10, a: [5, 5], b: [5, 5] }) },
+  row2: { name: "Bent-over row", kind: "reps", load: "db", range: [10, 15], sets: 3, anchor: "A1",
+    carry: [{ type: "db", at: "W1" }], def: { home: 5, gym: 8 },
+    cues: ["A dumbbell in each hand, hinge forward with a flat back", "Pull both elbows back towards your hips", "Squeeze your shoulder blades, then lower slowly"],
+    start: P({ t: 132, a: [0, 0], b: [0, 0], l: [26, -10], m: [26, -10] }), end: P({ t: 132, a: [-55, 0], b: [-55, 0], l: [26, -10], m: [26, -10] }) },
+  plank: { name: "Plank", kind: "time", load: "none", range: [15, 40], sets: 2, anchor: "T1",
+    cues: ["Forearms on the floor, elbows under shoulders", "Body in a straight line — squeeze your bottom", "On your knees is fine to start. Stop when your back sags"],
+    start: P({ t: 99, a: [0, 90], b: [0, 90], l: [-81, -81], m: [-81, -81], f1: 10, f2: 10 }) },
+  stepup: { name: "Step-up", kind: "reps", load: "bw", side: true, range: [8, 12], sets: 3, anchor: "A1", def: { home: 0, gym: 0 },
+    props: [{ type: "box", x: "A1", dx: 1, w: 24, top: "A1", dtop: 2.2 }],
+    cues: ["Bottom stair at home, a low box at the gym", "Whole foot on the step, push through that heel to stand up", "Step down slowly. All reps one leg, then swap"],
+    start: P({ t: 172, l: [72, -8], m: [0, 0], a: [10, 10], b: [-10, -10] }), end: P({ l: [0, 0], m: [40, -20], a: [-10, -10], b: [10, 10] }) },
+  floorpress: { name: "Floor press", kind: "reps", load: "db", range: [8, 12], sets: 3, anchor: "S", def: { home: 5, gym: 10 },
+    carry: [{ type: "db", at: "W1" }],
+    cues: ["Lie on your back, knees bent, a dumbbell in each hand", "Elbows rest on the floor, forearms upright", "Press straight up, then lower until the elbows touch down"],
+    start: P({ t: -90, a: [90, 180], b: [90, 180], l: [138, 18], m: [138, 18] }), end: P({ t: -90, a: [178, 178], b: [178, 178], l: [138, 18], m: [138, 18] }) },
+  carry: { name: "Farmer's carry", kind: "time", load: "kb", range: [20, 40], sets: 3, def: { home: 14, gym: 16 },
+    carry: [{ type: "kb", at: "W1" }],
+    cues: ["Kettlebell in one hand, stand tall — don't lean", "Walk slowly round the room or garden", "Swap hands each round"],
+    start: P({ l: [16, 2], m: [-16, -18], f2: 70, a: [2, 2], b: [20, 20] }), end: P({ l: [-16, -18], m: [16, 2], f1: 70, a: [2, 2], b: [-20, -20] }) },
+  birddog: { name: "Bird dog", kind: "reps", load: "none", side: true, range: [6, 10], sets: 2, anchor: "K1", slow: true,
+    cues: ["On hands and knees, back flat like a table", "Reach one arm forward and the opposite leg back", "Hold a breath at full stretch, return, swap sides"],
+    start: P({ t: 90, a: [0, 0], b: [0, 0], l: [0, -90], m: [0, -90] }), end: P({ t: 90, h: 100, a: [95, 95], b: [0, 0], l: [0, -90], m: [-88, -90] }) },
+  wallsit: { name: "Wall sit", kind: "time", load: "none", range: [15, 45], sets: 2,
+    props: [{ type: "wall", x: "S", dx: -8 }],
+    cues: ["Back flat against a wall, slide down", "Go only as low as feels OK — thighs level is the goal, not the start", "Hands off your knees"],
+    start: P({ a: [8, 8], b: [8, 8], l: [86, 0], m: [86, 0] }) },
+
+  /* ── stretches (hold, breathe, no bouncing) ── */
+  hamstring: { name: "Hamstring stretch", kind: "follow", target: "30 seconds each leg", hold: 30,
+    props: [{ type: "box", x: "A1", dx: 1, w: 16, top: "A1", dtop: 2.2 }],
+    cues: ["Heel on the bottom stair, leg straight, toes up", "Lean forward from the hips with a flat back", "Stop at a stretch, not pain. Breathe out and ease further"],
+    start: P({ t: 145, l: [58, 58], m: [0, 0], a: [62, 62], b: [62, 62], f1: 170 }) },
+  hipflexor: { name: "Hip flexor stretch", kind: "follow", target: "30 seconds each side", hold: 30,
+    cues: ["Kneel on one knee (cushion under it), other foot forward", "Tuck your bottom under, then shift forward gently", "Feel it at the front of the back hip. Desk-sitters need this one"],
+    start: P({ t: 176, l: [92, 4], m: [-14, -90], f2: -90, a: [35, 85], b: [35, 85] }) },
+  chest: { name: "Doorway chest stretch", kind: "follow", target: "30 seconds", hold: 30,
+    props: [{ type: "wall", x: "E1", dx: -2.5 }],
+    cues: ["Forearms on the door frame, elbows at shoulder height", "Step one foot through and lean forward", "Gentle stretch across the chest — undoes the hunch"],
+    start: P({ t: 172, a: [-90, 180], b: [-90, 180], l: [14, 0], m: [-14, -14] }) },
+  child: { name: "Child's pose", kind: "follow", target: "30–60 seconds", hold: 45,
+    cues: ["Kneel, sit back towards your heels", "Walk your hands forward and let your chest sink", "Breathe into your back. Knees wider if your hips are tight"],
+    start: P({ t: 98, h: 60, a: [96, 90], b: [96, 90], l: [62, -92], m: [62, -92], f1: -90, f2: -90 }) },
+  kneechest: { name: "Knee to chest", kind: "follow", target: "30 seconds each leg", hold: 30,
+    cues: ["Lie on your back, hug one knee towards your chest", "Other leg stays long on the floor", "Lower back relaxes into the floor"],
+    start: P({ t: -90, a: [145, 110], b: [145, 110], l: [-150, 135], m: [90, 90] }) },
+  calf: { name: "Calf stretch", kind: "follow", target: "30 seconds each leg", hold: 30, anchor: "A1",
+    props: [{ type: "wall", x: "W1", dx: 1.5 }],
+    cues: ["Hands on a wall, one foot back", "Back leg straight, heel pressed into the floor", "Lean into the wall until you feel the calf"],
+    start: P({ t: 162, a: [105, 95], b: [105, 95], l: [24, -6], m: [-30, -30] }) }
+};
+
+/* ══════════════ THE PROGRAMME ══════════════
+   Three sessions, about 30 minutes: 5 min warm-up, 5 exercises (straight sets), 4 stretches.
+   Same movements at home and at the gym; only the weight changes. */
+var WARMUP = ["march", "armswing", "catcow", "hinge", "chairsquat"];
+var PLANS = {
+  A: { name: "Session A", sub: "Squat, push, row", main: ["goblet", "pushup", "row1", "bridge", "deadbug"], stretch: ["hamstring", "hipflexor", "chest", "child"] },
+  B: { name: "Session B", sub: "Hinge, press, legs", main: ["deadlift", "press", "split", "row2", "plank"], stretch: ["calf", "kneechest", "hipflexor", "chest"] },
+  C: { name: "Session C", sub: "Step, carry, core", main: ["stepup", "floorpress", "carry", "birddog", "wallsit"], stretch: ["hamstring", "kneechest", "calf", "child"] }
+};
+var STRETCH_ONLY = ["catcow", "hinge", "hamstring", "hipflexor", "chest", "child", "kneechest", "calf"];
+
+</script>
+<script>
+(function () {
+"use strict";
+var BUILD = "long-gallery 2026-11-11 v1";
+var $ = function (s) { return document.querySelector(s); };
+var DAY = 864e5, MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"], WD = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+function pad(n) { return String(n).padStart(2, "0"); }
+function now() { return Date.now(); }
+function mmss(ms) { var s = Math.max(0, Math.floor(ms / 1000)); return Math.floor(s / 60) + ":" + pad(s % 60); }
+function dayStart(t) { var d = new Date(t); d.setHours(0, 0, 0, 0); return d.getTime(); }
+function mondayOf(t) { var d = new Date(dayStart(t)); var wd = d.getDay() || 7; d.setDate(d.getDate() - wd + 1); return d.getTime(); }
+function nice(t) { var d = new Date(t); return WD[d.getDay()] + " " + d.getDate() + " " + MON[d.getMonth()]; }
+function short(t) { var d = new Date(t); return d.getDate() + " " + MON[d.getMonth()]; }
+function uid(p) { return p + now().toString(36) + Math.random().toString(36).slice(2, 6); }
+function lsGet(k) { try { return localStorage.getItem(k); } catch (_) { return null; } }
+function lsSet(k, v) { try { localStorage.setItem(k, v); return true; } catch (_) { return false; } }
+function lsDel(k) { try { localStorage.removeItem(k); } catch (_) {} }
+
+/* ══════════════ STATE ══════════════
+   Saved whole to this phone and to long-gallery.json in the personal gist (the estate pattern).
+   Sessions and weigh-ins carry u (last changed); merge keeps the newer per id; deletions leave a
+   tombstone. The session in progress (A) stays on this phone only. */
+var LS = "long-gallery:state", LS_ACT = "long-gallery:active", LS_SYNC = "long-gallery:sync";
+function fresh() { return { v: 1, sessions: {}, weigh: {}, del: {}, prefs: { units: "kg", homeDB: [3, 5], homeKB: [14], loc: "home", u: 0 } }; }
+var S = fresh(), A = null, _ok = true;
+function nums(a, d) { return Array.isArray(a) ? a.map(Number).filter(function (x) { return x > 0 && x < 200; }).sort(function (x, y) { return x - y; }) : d; }
+function sanitise(o) {
+  var s = fresh(); if (!o || typeof o !== "object") return s;
+  if (o.sessions) Object.keys(o.sessions).forEach(function (k) { var x = o.sessions[k]; if (x && x.id && +x.start) s.sessions[k] = { id: String(x.id), plan: x.plan || null, kind: String(x.kind || "full"), loc: x.loc === "gym" ? "gym" : "home", start: +x.start, end: +x.end || +x.start, sets: Array.isArray(x.sets) ? x.sets.map(function (q) { return { ex: String(q.ex), n: +q.n || 1, w: +q.w || 0, r: +q.r || 0, s: +q.s || 0 }; }) : [], done: Array.isArray(x.done) ? x.done.map(String) : [], u: +x.u || 0 }; });
+  if (o.weigh) Object.keys(o.weigh).forEach(function (k) { var x = o.weigh[k]; if (x && x.id && +x.kg > 0) s.weigh[k] = { id: String(x.id), t: +x.t, kg: +x.kg, u: +x.u || 0 }; });
+  if (o.del) Object.keys(o.del).forEach(function (k) { s.del[k] = +o.del[k] || 0; });
+  if (o.prefs) s.prefs = { units: o.prefs.units === "st" ? "st" : "kg", homeDB: nums(o.prefs.homeDB, [3, 5]), homeKB: nums(o.prefs.homeKB, [14]), loc: o.prefs.loc === "gym" ? "gym" : "home", u: +o.prefs.u || 0 };
+  return s;
+}
+function merge(a, b) {
+  var m = fresh();
+  ["sessions", "weigh"].forEach(function (kind) {
+    var ids = {}; Object.keys(a[kind]).concat(Object.keys(b[kind])).forEach(function (k) { ids[k] = 1; });
+    Object.keys(ids).forEach(function (k) { var x = a[kind][k], y = b[kind][k]; m[kind][k] = !x ? y : !y ? x : (y.u > x.u ? y : x); });
+  });
+  Object.keys(a.del).concat(Object.keys(b.del)).forEach(function (k) { m.del[k] = Math.max(a.del[k] || 0, b.del[k] || 0); });
+  Object.keys(m.del).forEach(function (k) { if (m.sessions[k] && m.sessions[k].u <= m.del[k]) delete m.sessions[k]; if (m.weigh[k] && m.weigh[k].u <= m.del[k]) delete m.weigh[k]; });
+  m.prefs = b.prefs.u > a.prefs.u ? b.prefs : a.prefs;
+  return m;
+}
+function loadLocal() { try { S = sanitise(JSON.parse(lsGet(LS) || "null")); } catch (_) { S = fresh(); } try { A = JSON.parse(lsGet(LS_ACT) || "null"); } catch (_) { A = null; } }
+function saveLocal() { _ok = lsSet(LS, JSON.stringify(S)); }
+function saveActive() { if (A) lsSet(LS_ACT, JSON.stringify(A)); else lsDel(LS_ACT); }
+function changed() { saveLocal(); gSchedule(); render(); }
+function setPref(k, v) { S.prefs[k] = v; S.prefs.u = now(); changed(); }
+
+/* ══════════════ QUERIES ══════════════ */
+function sessionsList() { return Object.keys(S.sessions).map(function (k) { return S.sessions[k]; }).sort(function (a, b) { return b.start - a.start; }); }
+function nextPlan() {
+  var last = sessionsList().filter(function (x) { return x.plan; })[0];
+  return !last ? "A" : ({ A: "B", B: "C", C: "A" })[last.plan] || "A";
+}
+function weekCount(mon) { var e = mon + 7 * DAY, r = { train: 0, stretch: 0 }; sessionsList().forEach(function (x) { if (x.start >= mon && x.start < e) { if (x.kind === "stretch") r.stretch++; else r.train++; } }); return r; }
+/* the last time this exercise was done at this location: [{w,r,s}] in set order, plus the date */
+function lastFor(ex, loc) {
+  var l = sessionsList();
+  for (var i = 0; i < l.length; i++) { if (l[i].loc !== loc) continue; var ss = l[i].sets.filter(function (q) { return q.ex === ex; }); if (ss.length) return { t: l[i].start, sets: ss.sort(function (a, b) { return a.n - b.n; }) }; }
+  return null;
+}
+function kitFor(load, loc) {
+  if (loc === "gym") return null;
+  var db = S.prefs.homeDB, kb = S.prefs.homeKB;
+  if (load === "kb") return kb.length ? kb : [0];
+  if (load === "db") return db.length ? db : [0];
+  if (load === "bw") return [0].concat(db, kb).filter(function (v, i, a) { return a.indexOf(v) === i; }).sort(function (a, b) { return a - b; });
+  return [0];
+}
+function stepW(load) { return load === "kb" ? 2 : 1; }
+function wLabel(w) { return w ? (w % 1 ? w.toFixed(1) : w) + " kg" : "Body"; }
+function suggestion(exId, loc) {
+  var e = EX[exId], last = lastFor(exId, loc), lo = e.range[0], hi = e.range[1], unit = e.kind === "time" ? " s" : "";
+  var each = e.side ? " each side" : "";
+  if (!last) {
+    var w = (e.def && e.def[loc]) || 0;
+    return { text: "First time" + (loc === "gym" ? " at the gym" : "") + ": " + (e.load === "kb" || e.load === "db" ? "start with " + wLabel(w) + " and " : "") + "aim for " + lo + "–" + hi + unit + each + ". Leave a couple in the tank.", w: w, r: e.kind === "time" ? 0 : lo };
+  }
+  var ss = last.sets, w0 = ss[0].w, top = ss.every(function (q) { return (e.kind === "time" ? q.s : q.r) >= hi; });
+  var was = "Last time (" + short(last.t) + "): " + ss.map(function (q) { return (q.w ? wLabel(q.w) + " × " : "") + (e.kind === "time" ? q.s + "s" : q.r); }).join(", ") + ".";
+  var r0 = e.kind === "time" ? 0 : ss[ss.length - 1].r;
+  if (!top) return { text: was + " Beat one number today.", w: w0, r: r0 };
+  if (e.kind === "time") return { text: was + " You hit the top every set. Add 5 seconds.", w: w0, r: 0 };
+  if (e.load === "kb" || e.load === "db") {
+    var kit = kitFor(e.load, loc), up = null;
+    if (!kit) up = w0 + stepW(e.load);
+    else for (var i = 0; i < kit.length; i++) if (kit[i] > w0) { up = kit[i]; break; }
+    if (up && (!kit || up <= Math.max(w0 * 1.6, w0 + 3))) return { text: was + " Top of the range every set. Go up to " + wLabel(up) + " and drop back to " + lo + " reps.", w: up, r: lo };
+    return { text: was + " You've outgrown the home weights here. Add 2 reps a set, or take 3 seconds to lower each one." + (e.load === "kb" ? " The next kettlebell to buy would be " + (w0 + 2) + "–" + (w0 + 4) + " kg." : ""), w: w0, r: Math.min(hi + 2, ss[ss.length - 1].r + 2) };
+  }
+  var harder = { pushup: "Use a lower surface: a chair, then the stairs.", bridge: "Rest the kettlebell on your hips.", split: "Hold a dumbbell in each hand.", stepup: "Hold a dumbbell in each hand, or use a higher step." }[exId] || "Slow it right down: 3 seconds each way.";
+  return { text: was + " Top of the range every set. " + harder, w: w0, r: lo };
+}
+
+/* ══════════════ A SESSION ══════════════ */
+function buildSteps(kind, plan) {
+  var p = PLANS[plan], st = [];
+  function add(ids, phase, sets) { ids.forEach(function (id) { var e = EX[id]; st.push({ ex: id, phase: phase, sets: e.kind === "follow" ? 0 : (sets || e.sets) }); }); }
+  if (kind === "full") { add(WARMUP, "warm"); add(p.main, "main"); add(p.stretch, "stretch"); }
+  else if (kind === "short") { add(WARMUP.slice(0, 2), "warm"); add(p.main.slice(0, 2), "main", 2); add(p.stretch.slice(0, 2), "stretch"); }
+  else add(STRETCH_ONLY, "stretch");
+  return st;
+}
+function startSession(kind) {
+  var plan = kind === "stretch" ? null : nextPlan();
+  A = { id: uid("s"), kind: kind, plan: plan, loc: S.prefs.loc, start: now(), steps: buildSteps(kind, plan || "A"), i: 0, log: {}, done: {}, stepStart: now(), restFrom: 0, holdFrom: 0, cur: null, confirm: null };
+  saveActive(); ui.tab = "today"; wake(true); render();
+}
+function step() { return A && A.steps[A.i]; }
+function logOf(i) { return A.log[i] || (A.log[i] = []); }
+function curVals() {
+  var st = step(), e = EX[st.ex];
+  if (!A.cur || A.cur.i !== A.i) { var sg = suggestion(st.ex, A.loc), l = logOf(A.i), prev = l[l.length - 1]; A.cur = { i: A.i, w: prev ? prev.w : sg.w, r: prev ? prev.r : sg.r }; }
+  return A.cur;
+}
+function goStep(i) { A.i = Math.max(0, Math.min(A.steps.length - 1, i)); A.stepStart = now(); A.restFrom = 0; A.holdFrom = 0; A.cur = null; A.confirm = null; saveActive(); render(); window.scrollTo(0, 0); }
+function finish(save) {
+  if (save) {
+    var sets = [], done = [];
+    A.steps.forEach(function (st, i) { (A.log[i] || []).forEach(function (q, n) { sets.push({ ex: st.ex, n: n + 1, w: q.w, r: q.r, s: q.s }); }); if (A.done[i] || (A.log[i] || []).length) done.push(st.ex); });
+    if (sets.length || done.length) S.sessions[A.id] = { id: A.id, plan: sets.length ? A.plan : (A.kind === "stretch" ? null : A.plan), kind: A.kind, loc: A.loc, start: A.start, end: now(), sets: sets, done: done, u: now() };
+    ui.justDone = { id: A.id, mins: Math.round((now() - A.start) / 6e4), sets: sets.length, ex: done.length, kind: A.kind };
+  }
+  A = null; saveActive(); wake(false); changed();
+}
+
+/* screen wake lock while a session runs; refused quietly where not allowed */
+var _wl = null;
+function wake(on) {
+  try {
+    if (on && navigator.wakeLock && !_wl) navigator.wakeLock.request("screen").then(function (l) { _wl = l; l.addEventListener("release", function () { _wl = null; }); }).catch(function () {});
+    if (!on && _wl) { _wl.release(); _wl = null; }
+  } catch (_) {}
+}
+
+/* ══════════════ RENDER ══════════════ */
+var ui = { tab: "today", open: null, confirmDel: null, justDone: null };
+function render() {
+  document.body.classList.toggle("in-session", !!A);
+  $("#bar").hidden = !!A;
+  ["today", "history", "settings"].forEach(function (t) { $("#v-" + t).hidden = !!A || ui.tab !== t; var b = document.querySelector('[data-tab="' + t + '"]'); if (b) b.setAttribute("aria-selected", ui.tab === t ? "true" : "false"); });
+  $("#v-session").hidden = !A;
+  var sm = syncSummary(), pill = $("#syncPill"); pill.textContent = sm.short; pill.classList.toggle("bad", sm.bad);
+  if (A) return renderSession();
+  if (ui.tab === "today") renderToday(); else if (ui.tab === "history") renderHistory(); else renderSettings();
+}
+
+function renderToday() {
+  var h = "", plan = nextPlan(), p = PLANS[plan], loc = S.prefs.loc;
+  if (ui.justDone) {
+    var j = ui.justDone;
+    h += '<div class="card done-card"><div class="kicker">Done</div><div class="big">' + (j.kind === "stretch" ? "Stretched." : "Session logged.") + '</div><div class="muted">' + j.mins + " min" + (j.sets ? " · " + j.sets + " sets" : "") + " · " + j.ex + ' moves</div><button class="link" data-act="dismiss">OK</button></div>';
+  }
+  h += '<div class="card next"><div class="kicker">Next up</div><div class="title">' + esc(p.name) + ' <span>· ' + esc(p.sub) + '</span></div>';
+  h += '<div class="muted">About 30 minutes: 5 warm-up, 5 exercises, 4 stretches.</div>';
+  h += '<ol class="exlist">' + p.main.map(function (id) { var e = EX[id]; return "<li>" + esc(e.name) + ' <span>' + (e.kind === "time" ? e.sets + " × " + e.range[0] + "–" + e.range[1] + " s" : e.sets + " × " + e.range[0] + "–" + e.range[1] + (e.side ? " each" : "")) + "</span></li>"; }).join("") + "</ol>";
+  h += '<div class="seg" role="radiogroup" aria-label="Where"><button data-loc="home" aria-pressed="' + (loc === "home") + '">Home</button><button data-loc="gym" aria-pressed="' + (loc === "gym") + '">Gym</button></div>';
+  h += '<button class="go-btn" data-start="full">Start ' + esc(p.name) + "</button>";
+  h += '<div class="alt"><button class="btn" data-start="short">10-minute version</button><button class="btn" data-start="stretch">Stretch only · 12 min</button></div>';
+  h += '<div class="hint">Low day? The 10-minute version still counts, and still moves you on to the next session.</div></div>';
+  // this week
+  var wk = weekCount(mondayOf(now())), dots = "";
+  for (var i = 0; i < 3; i++) dots += '<i class="' + (i < wk.train ? "on" : "") + '"></i>';
+  if (wk.train > 3) dots += '<i class="on"></i>';
+  var last = sessionsList()[0];
+  h += '<div class="card"><div class="row-b"><div><div class="kicker">This week</div><div class="wk">' + wk.train + " of 3 sessions" + (wk.stretch ? ' <span class="muted">+ ' + wk.stretch + " stretch</span>" : "") + '</div></div><div class="dots">' + dots + "</div></div>";
+  h += '<div class="muted">' + (last ? "Last: " + nice(last.start) + " · " + (last.plan ? PLANS[last.plan].name : "Stretch") + (last.kind === "short" ? " (10 min)" : "") + " · " + last.loc : "Nothing logged yet. Session A is a gentle start.") + "</div></div>";
+  // weigh-in
+  h += weighCard();
+  $("#v-today").innerHTML = h;
+}
+
+/* ── body weight ── */
+function toSt(kg) { var lb = kg * 2.20462262, st = Math.floor(lb / 14); return { st: st, lb: Math.round((lb - st * 14) * 10) / 10 }; }
+function fmtBW(kg) { if (S.prefs.units === "st") { var x = toSt(kg); return x.st + " st " + (Math.round(x.lb)) + " lb"; } return (Math.round(kg * 10) / 10).toFixed(1) + " kg"; }
+function fmtDelta(kg) { var s = kg < 0 ? "−" : "+"; kg = Math.abs(kg); if (S.prefs.units === "st") return s + (Math.round(kg * 2.20462 * 10) / 10) + " lb"; return s + (Math.round(kg * 10) / 10) + " kg"; }
+function weighList() { return Object.keys(S.weigh).map(function (k) { return S.weigh[k]; }).sort(function (a, b) { return a.t - b.t; }); }
+function weighCard() {
+  var wl = weighList(), last = wl[wl.length - 1], h = '<div class="card"><div class="kicker">Weigh-in</div>';
+  if (last) {
+    var base = null; for (var i = wl.length - 1; i >= 0; i--) if (wl[i].t <= last.t - 25 * DAY) { base = wl[i]; break; }
+    var first = wl[0];
+    h += '<div class="wk">' + fmtBW(last.kg) + ' <span class="muted">' + short(last.t) + "</span></div>";
+    h += '<div class="muted">' + (base ? "Over 4 weeks: " + fmtDelta(last.kg - base.kg) + ". " : "") + (wl.length > 1 ? "Since you started: " + fmtDelta(last.kg - first.kg) + "." : "") + "</div>";
+    if (wl.length > 1) h += sparkline(wl);
+  }
+  var st = S.prefs.units === "st";
+  h += '<div class="inline">' + (st ? '<input id="wSt" inputmode="numeric" placeholder="st" class="num-in"><input id="wLb" inputmode="decimal" placeholder="lb" class="num-in">' : '<input id="wKg" inputmode="decimal" placeholder="kg" class="num-in">') + '<button class="btn pri" data-act="weigh">Save</button></div>';
+  h += '<div class="hint">Once a week, same morning, before breakfast. Day-to-day numbers swing by a kilo or more; the trend is what counts.</div></div>';
+  return h;
+}
+function sparkline(wl) {
+  var pts = wl.slice(-16), mn = Math.min.apply(null, pts.map(function (x) { return x.kg; })), mx = Math.max.apply(null, pts.map(function (x) { return x.kg; }));
+  if (mx - mn < 1) { mx += 0.5; mn -= 0.5; }
+  var t0 = pts[0].t, t1 = pts[pts.length - 1].t || t0 + 1, W = 300, H = 60;
+  var xy = pts.map(function (x) { return [6 + (W - 12) * ((x.t - t0) / Math.max(1, t1 - t0)), 6 + (H - 12) * (1 - (x.kg - mn) / (mx - mn))]; });
+  return '<svg class="spark" viewBox="0 0 ' + W + " " + H + '" preserveAspectRatio="none" aria-label="Weight trend"><polyline points="' + xy.map(function (p) { return p[0].toFixed(1) + "," + p[1].toFixed(1); }).join(" ") + '"/>' + xy.map(function (p) { return '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="2.5"/>'; }).join("") + "</svg>";
+}
+
+/* ── the session screen ── */
+function figure(exId) { return '<svg class="fig" id="fig" viewBox="0 0 120 100" role="img" aria-label="' + esc(EX[exId].name) + '">' + FIG.svg(EX[exId], 0) + "</svg>"; }
+function demo(exId) { return "https://www.youtube.com/results?search_query=" + encodeURIComponent(EX[exId].name + " exercise how to beginner"); }
+function renderSession() {
+  var st = step(), e = EX[st.ex], n = A.steps.length, h = "";
+  var phaseName = { warm: "Warm-up", main: A.kind === "short" ? "10-minute version" : (A.plan ? PLANS[A.plan].name : ""), stretch: "Stretch" }[st.phase];
+  h += '<div class="s-top"><button class="icon" data-act="prev" aria-label="Previous"' + (A.i ? "" : " disabled") + '>‹</button><div class="s-mid"><div class="s-phase">' + esc(phaseName) + " · " + (A.i + 1) + " of " + n + '</div><div class="s-prog"><i style="width:' + Math.round((A.i) / n * 100) + '%"></i></div></div><div class="s-clock" id="sClock">' + mmss(now() - A.start) + '</div><button class="btn" data-act="end">End</button></div>';
+  if (A.confirm === "end") {
+    h += '<div class="card warn-card"><b>End the session?</b><div class="inline"><button class="btn pri" data-act="end-save">Save what I did</button><button class="btn" data-act="end-keep">Keep going</button><button class="btn danger" data-act="end-discard">Discard</button></div></div>';
+  }
+  h += '<h1 class="ex-name">' + esc(e.name) + "</h1>";
+  h += '<div class="fig-wrap">' + figure(st.ex) + "</div>";
+  h += '<ul class="cues">' + e.cues.map(function (c) { return "<li>" + esc(c) + "</li>"; }).join("") + '</ul><a class="demo" href="' + demo(st.ex) + '" target="_blank" rel="noopener">Watch a demo on YouTube ↗</a>';
+  if (e.kind === "follow") h += followBlock(st, e);
+  else h += setsBlock(st, e);
+  $("#v-session").innerHTML = h;
+  startAnim(st.ex);
+}
+function followBlock(st, e) {
+  var h = '<div class="card do"><div class="target">' + esc(e.target) + "</div>";
+  if (e.hold) {
+    var el = A.holdFrom ? now() - A.holdFrom : 0;
+    h += '<div class="hold"><div class="ring" id="holdRing" style="--p:' + Math.min(1, el / (e.hold * 1000)) + '"><span id="holdT">' + mmss(el) + '</span><small>aim ' + e.hold + ' s</small></div>';
+    h += '<button class="btn" data-act="hold">' + (A.holdFrom ? "Start again" + (/each/.test(e.target) ? " · other side" : "") : "Start the clock") + "</button></div>";
+  }
+  h += '<button class="go-btn" data-act="next">' + (A.i === A.steps.length - 1 ? "Finish" : "Done →") + "</button></div>";
+  return h;
+}
+function setsBlock(st, e) {
+  var l = logOf(A.i), sg = suggestion(st.ex, A.loc), h = '<div class="card do">';
+  h += '<div class="sugg">' + esc(sg.text) + "</div>";
+  if (l.length) h += '<div class="done-sets">' + l.map(function (q, k) { return '<span>Set ' + (k + 1) + ": " + (q.w ? wLabel(q.w) + " × " : "") + (e.kind === "time" ? q.s + " s" : q.r + (e.side ? " each" : "")) + "</span>"; }).join("") + "</div>";
+  var allDone = l.length >= st.sets;
+  if (!allDone || ui.extra === A.i) {
+    var v = curVals();
+    h += '<div class="setno">Set ' + (l.length + 1) + " of " + Math.max(st.sets, l.length + 1) + "</div>";
+    if (e.load === "kb" || e.load === "db" || e.load === "bw") h += '<div class="stepper"><button data-w="-1" aria-label="Lighter">−</button><div><b>' + wLabel(v.w) + '</b><small>weight</small></div><button data-w="1" aria-label="Heavier">+</button></div>';
+    if (e.kind === "reps") {
+      h += '<div class="stepper"><button data-r="-1" aria-label="Fewer reps">−</button><div><b>' + v.r + '</b><small>reps' + (e.side ? " each side" : "") + " · aim " + e.range[0] + "–" + e.range[1] + '</small></div><button data-r="1" aria-label="More reps">+</button></div>';
+      h += '<button class="go-btn" data-act="logset">Done set ✓</button>';
+    } else {
+      var el = A.holdFrom ? now() - A.holdFrom : 0;
+      h += '<div class="hold"><div class="ring" id="holdRing" style="--p:' + Math.min(1, el / (e.range[1] * 1000)) + '"><span id="holdT">' + mmss(el) + '</span><small>aim ' + e.range[0] + "–" + e.range[1] + " s</small></div></div>";
+      h += A.holdFrom ? '<button class="go-btn" data-act="logtime">Stop and log ✓</button>' : '<button class="go-btn" data-act="hold">Start</button>';
+    }
+    if (A.restFrom && l.length) h += '<div class="rest">Resting <b id="restT">' + mmss(now() - A.restFrom) + "</b> · go again after about a minute</div>";
+  }
+  if (allDone) {
+    if (ui.extra !== A.i) h += '<button class="link" data-act="extra">Add another set</button>';
+    h += '<button class="go-btn" data-act="next">' + (A.i === A.steps.length - 1 ? "Finish" : "Next: " + esc(EX[A.steps[A.i + 1].ex].name) + " →") + "</button>";
+  } else h += '<button class="link skip" data-act="next">Skip this one</button>';
+  return h + "</div>";
+}
+/* the figure plays while its step is on screen */
+var _anim = { id: null, raf: 0, last: 0, t0: 0 };
+var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function startAnim(exId) {
+  cancelAnimationFrame(_anim.raf); _anim.id = exId; _anim.t0 = performance.now();
+  var ex = EX[exId]; if (!ex.end || reduce) return;
+  function loop(t) {
+    if (_anim.id !== exId) return;
+    if (t - _anim.last > 33) { var f = $("#fig"); if (!f) return; f.innerHTML = FIG.svg(ex, FIG.phase(t - _anim.t0, ex)); _anim.last = t; }
+    _anim.raf = requestAnimationFrame(loop);
+  }
+  _anim.raf = requestAnimationFrame(loop);
+}
+function tick() {
+  if (!A) return;
+  var c = $("#sClock"); if (c) c.textContent = mmss(now() - A.start);
+  var r = $("#restT"); if (r && A.restFrom) r.textContent = mmss(now() - A.restFrom);
+  var ht = $("#holdT"), ring = $("#holdRing");
+  if (ht && A.holdFrom) {
+    var el = now() - A.holdFrom, e = EX[step().ex], aim = (e.hold || e.range[1]) * 1000;
+    ht.textContent = mmss(el); if (ring) { ring.style.setProperty("--p", Math.min(1, el / aim)); ring.classList.toggle("hit", el >= (e.hold ? e.hold : e.range[0]) * 1000); }
+  }
+}
+setInterval(tick, 250);
+
+/* ── history ── */
+function renderHistory() {
+  var h = "", mon = mondayOf(now()), bars = [], mx = 3;
+  for (var i = 7; i >= 0; i--) { var m = mon - i * 7 * DAY, c = weekCount(m); bars.push({ m: m, n: c.train, s: c.stretch }); mx = Math.max(mx, c.train); }
+  h += '<div class="card"><div class="kicker">Sessions a week</div><div class="bars">' + bars.map(function (b) { return '<div class="bar-c"><div class="bar-v" style="height:' + Math.max(2, Math.round(b.n / mx * 90)) + 'px"><span>' + (b.n || "") + '</span></div><small>' + short(b.m) + "</small></div>"; }).join("") + '<div class="goal" style="bottom:' + (Math.round(3 / mx * 90) + 18) + 'px"></div></div><div class="hint">The line is three a week. A missed week is just a short bar, not a broken chain.</div></div>';
+  var wl = weighList();
+  if (wl.length > 1) h += '<div class="card"><div class="kicker">Weight</div><div class="wk">' + fmtBW(wl[wl.length - 1].kg) + ' <span class="muted">' + fmtDelta(wl[wl.length - 1].kg - wl[0].kg) + " since " + short(wl[0].t) + "</span></div>" + sparkline(wl) + "</div>";
+  // best per exercise
+  var best = {};
+  sessionsList().forEach(function (x) { x.sets.forEach(function (q) { var k = q.ex + "|" + x.loc, b = best[k], e = EX[q.ex]; if (!e) return; var score = e.kind === "time" ? q.s : q.w * 1000 + q.r; if (!b || score > b.score) best[k] = { score: score, q: q, t: x.start, loc: x.loc, ex: q.ex }; }); });
+  var keys = Object.keys(best).sort();
+  if (keys.length) h += '<div class="card"><div class="kicker">Best so far</div>' + keys.map(function (k) { var b = best[k], e = EX[b.ex]; return '<div class="hrow"><span>' + esc(e.name) + ' <em>' + b.loc + '</em></span><b>' + (b.q.w ? wLabel(b.q.w) + " × " : "") + (e.kind === "time" ? b.q.s + " s" : b.q.r) + '</b></div>'; }).join("") + "</div>";
+  var l = sessionsList();
+  h += '<div class="card"><div class="kicker">Every session</div>';
+  if (!l.length) h += '<div class="muted">Nothing yet.</div>';
+  l.slice(0, 60).forEach(function (x) {
+    var mins = Math.round((x.end - x.start) / 6e4);
+    h += '<button class="srow" data-open="' + esc(x.id) + '"><span>' + nice(x.start) + '</span><span>' + (x.plan ? PLANS[x.plan].name.replace("Session ", "") : "Stretch") + (x.kind === "short" ? " · 10 min" : "") + '</span><span class="muted">' + x.loc + " · " + mins + " min</span></button>";
+    if (ui.open === x.id) {
+      var by = {}; x.sets.forEach(function (q) { (by[q.ex] = by[q.ex] || []).push(q); });
+      h += '<div class="sdetail">' + (Object.keys(by).length ? Object.keys(by).map(function (k) { var e = EX[k] || { name: k, kind: "reps" }; return "<div><b>" + esc(e.name) + "</b> " + by[k].map(function (q) { return (q.w ? wLabel(q.w) + " × " : "") + (e.kind === "time" ? q.s + "s" : q.r); }).join(", ") + "</div>"; }).join("") : '<div class="muted">' + x.done.length + " stretches and moves.</div>");
+      h += ui.confirmDel === x.id ? '<div class="inline">Delete this session for good? <button class="btn danger" data-del="' + esc(x.id) + '">Delete</button><button class="btn" data-act="del-cancel">Keep</button></div>' : '<button class="link" data-askdel="' + esc(x.id) + '">Delete this session</button>';
+      h += "</div>";
+    }
+  });
+  $("#v-history").innerHTML = h + "</div>";
+}
+
+/* ── settings ── */
+function renderSettings() {
+  var ae = document.activeElement; if (ae && ae.closest && ae.closest("#v-settings") && ae.tagName === "INPUT") return;
+  var p = S.prefs, c = gCreds(), h = "";
+  h += '<div class="card"><div class="kicker">Body weight in</div><div class="seg"><button data-units="kg" aria-pressed="' + (p.units === "kg") + '">Kilograms</button><button data-units="st" aria-pressed="' + (p.units === "st") + '">Stones and pounds</button></div><div class="hint">Lifting weights stay in kg — that\'s what\'s printed on them.</div></div>';
+  h += '<div class="card"><div class="kicker">Weights at home</div><div class="fld"><label for="kDB">Dumbbells (kg, comma between)</label><input id="kDB" value="' + p.homeDB.join(", ") + '" inputmode="decimal"></div><div class="fld"><label for="kKB">Kettlebells (kg)</label><input id="kKB" value="' + p.homeKB.join(", ") + '" inputmode="decimal"></div><button class="btn pri" data-act="kit">Save</button><div class="hint">At home the + and − buttons step through only what you own. Buy a heavier kettlebell and add it here.</div></div>';
+  h += '<div class="card"><div class="kicker">Sync with the Mac</div><div class="sync-row"><span class="dot" id="syncDot"></span><b id="syncHead"></b></div><div class="hint" id="syncDetail"></div>';
+  h += '<div class="hint">Its own file, <b>long-gallery.json</b>, in the same personal gist as the other estate apps. If one of them is already connected on this phone, this one is too.</div>';
+  h += '<div class="fld"><label for="cfgId">Gist ID</label><input id="cfgId" autocomplete="off" autocapitalize="off" spellcheck="false" value="' + esc(c ? c.id : "") + '"></div>';
+  h += '<div class="fld"><label for="cfgTok">Token</label><input id="cfgTok" type="password" autocomplete="off" placeholder="' + (c ? "saved — leave blank to keep" : "GitHub token with gist access") + '"></div>';
+  h += '<div class="inline"><button class="btn pri" data-act="cfg-save">Check and connect</button>' + (c ? '<button class="btn" data-act="sync-now">Sync now</button><button class="btn danger" data-act="cfg-forget">Disconnect</button>' : "") + '<span id="cfgMsg"></span></div></div>';
+  h += '<div class="card about"><div class="kicker">About</div><p>The long gallery was where a country house took its exercise when the weather kept everyone indoors. This one goes with you.</p><p><b>Not a personal trainer.</b> Effort and a stretch are fine; sharp or joint pain means stop that move. If you have heart, blood-pressure or joint problems, check with your GP before adding weight.</p><p class="muted">build ' + BUILD + " · " + Object.keys(S.sessions).length + " sessions</p></div>";
+  $("#v-settings").innerHTML = h; renderSync();
+}
+
+/* ══════════════ EVENTS ══════════════ */
+document.addEventListener("click", function (ev) {
+  var t = ev.target.closest("button,[data-act]"); if (!t) return;
+  var d = t.dataset;
+  if (d.tab) { ui.tab = d.tab; lsSet("long-gallery:tab", d.tab); render(); return; }
+  if (d.loc) { setPref("loc", d.loc); return; }
+  if (d.units) { setPref("units", d.units); return; }
+  if (d.start) { ui.justDone = null; startSession(d.start); return; }
+  if (d.open) { ui.open = ui.open === d.open ? null : d.open; ui.confirmDel = null; render(); return; }
+  if (d.askdel) { ui.confirmDel = d.askdel; render(); return; }
+  if (d.del) { delete S.sessions[d.del]; S.del[d.del] = now(); ui.open = null; ui.confirmDel = null; changed(); return; }
+  if (A && (d.w || d.r)) {
+    var st = step(), e = EX[st.ex], v = curVals();
+    if (d.r) v.r = Math.max(0, v.r + (+d.r));
+    if (d.w) {
+      var kit = kitFor(e.load, A.loc);
+      if (kit) { var i = kit.indexOf(v.w); if (i < 0) { i = 0; for (var k = 0; k < kit.length; k++) if (kit[k] <= v.w) i = k; } v.w = kit[Math.max(0, Math.min(kit.length - 1, i + (+d.w)))]; }
+      else v.w = Math.max(0, v.w + (+d.w) * stepW(e.load));
+    }
+    saveActive(); render(); return;
+  }
+  switch (d.act) {
+    case "dismiss": ui.justDone = null; render(); break;
+    case "weigh": {
+      var kg = 0;
+      if (S.prefs.units === "st") { var s1 = parseFloat(($("#wSt") || {}).value), l1 = parseFloat(($("#wLb") || {}).value) || 0; if (s1 > 0) kg = (s1 * 14 + l1) / 2.20462262; }
+      else kg = parseFloat((($("#wKg") || {}).value || "").replace(",", "."));
+      if (!(kg > 30 && kg < 300)) { setStatus("That weight doesn't look right — check the number."); return; }
+      setStatus(""); var id = uid("w"); S.weigh[id] = { id: id, t: now(), kg: Math.round(kg * 100) / 100, u: now() }; changed(); break; }
+    case "prev": if (A) goStep(A.i - 1); break;
+    case "next": if (!A) break; if (EX[step().ex].kind === "follow") A.done[A.i] = 1; ui.extra = null; if (A.i >= A.steps.length - 1) finish(true); else goStep(A.i + 1); break;
+    case "end": A.confirm = "end"; render(); break;
+    case "end-keep": A.confirm = null; render(); break;
+    case "end-save": finish(true); break;
+    case "end-discard": finish(false); break;
+    case "hold": A.holdFrom = now(); saveActive(); render(); break;
+    case "logset": { var v2 = curVals(); logOf(A.i).push({ w: v2.w, r: v2.r, s: 0 }); A.restFrom = now(); ui.extra = null; saveActive(); render(); break; }
+    case "logtime": { var v3 = curVals(), secs = Math.round((now() - A.holdFrom) / 1000); logOf(A.i).push({ w: v3.w, r: 0, s: secs }); A.holdFrom = 0; A.restFrom = now(); ui.extra = null; saveActive(); render(); break; }
+    case "extra": ui.extra = A.i; render(); break;
+    case "del-cancel": ui.confirmDel = null; render(); break;
+    case "kit": {
+      var p = function (id) { return ($(id).value || "").split(/[,\s]+/).map(function (x) { return parseFloat(x); }).filter(function (x) { return x > 0 && x < 200; }); };
+      S.prefs.homeDB = nums(p("#kDB"), []); S.prefs.homeKB = nums(p("#kKB"), []); S.prefs.u = now(); changed(); setStatus("Saved."); setTimeout(function () { setStatus(""); }, 1500); break; }
+    case "cfg-save": cfgSave(); break;
+    case "sync-now": gPush(); break;
+    case "cfg-forget": lsDel(G_ID); lsDel(G_TOK); render(); break;
+  }
+});
+function setStatus(m) { $("#status").textContent = m || ""; }
+
+/* ══════════════ THE GIST ══════════════ (the estate pattern: own file, PATCH names only it) */
+var G_ID = "connolly-sync:gist-id", G_TOK = "connolly-sync:token", G_FILE = "long-gallery.json";
+var _gIn = false, _gDirty = false, _gTimer = null, SY = { lastOk: 0, lastErr: "", lastErrAt: 0 };
+try { var _sy = JSON.parse(lsGet(LS_SYNC) || "null"); if (_sy) SY = Object.assign(SY, _sy); } catch (_) {}
+function sySave() { lsSet(LS_SYNC, JSON.stringify(SY)); }
+function gCreds() { var i = lsGet(G_ID), t = lsGet(G_TOK); return (i && t) ? { id: i, token: t } : null; }
+function gHeaders(tk) { return { "Authorization": "Bearer " + tk, "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" }; }
+function explain(st, e) {
+  if (st === 401 || st === 403) return "GitHub refused the token. It needs gist access, or it has expired.";
+  if (st === 404) return "Gist not found — check the gist ID.";
+  if (st) return "GitHub said " + st + ".";
+  if (navigator.onLine === false) return "Offline. Everything is saved on this phone and will sync when you're back online.";
+  return "Could not reach GitHub" + (e && e.message ? " (" + e.message + ")" : "") + ".";
+}
+function gFetch(c) {
+  return fetch("https://api.github.com/gists/" + c.id, { headers: gHeaders(c.token), cache: "no-store" })
+    .then(function (r) { if (!r.ok) { var e = new Error("http"); e.status = r.status; throw e; } return r.json(); })
+    .then(function (j) { var f = j.files && j.files[G_FILE]; if (!f) return null; return (f.truncated && f.raw_url) ? fetch(f.raw_url, { cache: "no-store" }).then(function (x) { return x.text(); }) : f.content; })
+    .then(function (raw) { return raw == null ? null : sanitise(JSON.parse(raw || "{}")); });
+}
+function syncFail(e) { SY.lastErr = explain(e && e.status, e); SY.lastErrAt = now(); sySave(); render(); }
+function gPull() {
+  var c = gCreds(); if (!c || _gIn) return;
+  gFetch(c).then(function (rm) { if (rm) { S = merge(S, rm); saveLocal(); } SY.lastOk = now(); SY.lastErr = ""; sySave(); if (!A) render(); }).catch(syncFail);
+}
+function gPush() {
+  var c = gCreds(); if (!c) return; if (_gIn) { _gDirty = true; return; } _gIn = true;
+  gFetch(c).then(function (rm) {
+    if (rm) S = merge(S, rm); saveLocal();
+    var body = { files: {} }; body.files[G_FILE] = { content: JSON.stringify({ v: 1, sessions: S.sessions, weigh: S.weigh, del: S.del, prefs: S.prefs, savedAt: new Date().toISOString(), by: BUILD }) };
+    return fetch("https://api.github.com/gists/" + c.id, { method: "PATCH", headers: gHeaders(c.token), body: JSON.stringify(body) });
+  }).then(function (r) { if (r && !r.ok) { var e = new Error("http"); e.status = r.status; throw e; } SY.lastOk = now(); SY.lastErr = ""; sySave(); })
+    .catch(function (e) { syncFail(e); if (e && e.status === 409) _gDirty = true; })
+    .then(function () { _gIn = false; if (!A) render(); if (_gDirty) { _gDirty = false; setTimeout(gPush, 1500); } });
+}
+function gSchedule() { if (!gCreds()) return; clearTimeout(_gTimer); _gTimer = setTimeout(gPush, 1200); }
+function ago(t) { if (!t) return "never"; var s = Math.round((now() - t) / 1000); if (s < 60) return "just now"; if (s < 3600) return Math.round(s / 60) + " min ago"; var d = new Date(t); return d.toDateString() === new Date().toDateString() ? "at " + pad(d.getHours()) + ":" + pad(d.getMinutes()) : short(t); }
+function syncSummary() {
+  if (!_ok) return { short: "Not saving!", bad: true };
+  if (!gCreds()) return { short: "This phone only", bad: false };
+  if (SY.lastErr && SY.lastErrAt >= SY.lastOk) return { short: "Sync failed", bad: true };
+  return { short: SY.lastOk ? "Synced " + ago(SY.lastOk) : "Not synced yet", bad: false };
+}
+function renderSync() {
+  var dot = $("#syncDot"); if (!dot) return; var h = $("#syncHead"), dd = $("#syncDetail"), c = gCreds();
+  if (!_ok) { dot.className = "dot stop"; h.textContent = "This browser is not saving"; dd.textContent = "Its storage refused the write. A private window does this."; }
+  else if (!c) { dot.className = "dot warn"; h.textContent = "Not connected — this phone only"; dd.textContent = "Connect below so the Mac sees the same log."; }
+  else if (SY.lastErr && SY.lastErrAt >= SY.lastOk) { dot.className = "dot stop"; h.textContent = "Sync failed " + ago(SY.lastErrAt); dd.textContent = SY.lastErr; }
+  else { dot.className = "dot go"; h.textContent = SY.lastOk ? "Synced " + ago(SY.lastOk) : "Connected, not synced yet"; dd.textContent = "Gist " + c.id.slice(0, 8) + "… · file long-gallery.json"; }
+}
+function cfgSave() {
+  var id = ($("#cfgId").value || "").trim(), tk = ($("#cfgTok").value || "").trim() || lsGet(G_TOK), msg = $("#cfgMsg");
+  if (!id || !tk) { msg.textContent = "Both the gist ID and a token are needed."; return; }
+  msg.textContent = "Checking…";
+  fetch("https://api.github.com/gists/" + id, { headers: gHeaders(tk), cache: "no-store" }).then(function (r) {
+    if (!r.ok) { msg.textContent = explain(r.status); return; }
+    lsSet(G_ID, id); lsSet(G_TOK, tk); msg.textContent = "Connected."; gPush();
+  }).catch(function (e) { msg.textContent = explain(0, e); });
+}
+
+/* ══════════════ BOOT ══════════════ */
+document.addEventListener("visibilitychange", function () { if (!document.hidden) { if (A) wake(true); gPull(); } });
+window.addEventListener("online", function () { gPush(); });
+window.addEventListener("storage", function (ev) { if (ev.key === LS) { loadLocal(); render(); } });
+loadLocal();
+var t0 = lsGet("long-gallery:tab"); if (t0 === "today" || t0 === "history" || t0 === "settings") ui.tab = t0;
+render(); gPull();
+if (A) wake(true);
+if ("serviceWorker" in navigator && location.protocol.indexOf("http") === 0) navigator.serviceWorker.register("./sw.js").catch(function () {});
+window.__lg = { get S() { return S; }, set S(v) { S = v; }, get A() { return A; }, merge: merge, sanitise: sanitise, suggestion: suggestion, nextPlan: nextPlan, BUILD: BUILD };
+})();
+
+</script>
+</body>
+</html>

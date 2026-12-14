@@ -165,7 +165,7 @@
 </head>
 <body>
 <div id="night" hidden><div class="peek" id="nightPeek" hidden></div></div>
-<div id="stage" aria-label="Clock. Tap to change face. Swipe left for the diary.">
+<div id="stage" aria-label="Clock. Tap to change face.">
   <div id="shift">
 
     <!-- THE CHARGING FACE. Four artworks, one shown at a time; a tap cycles them and the
@@ -570,7 +570,7 @@
   var saved = null;
   try { saved = localStorage.getItem("clockMode"); } catch (e) {}
   var wantCharge = /[?&](charge|b=)/.test(window.location.search);
-  setMode(wantCharge ? "charge" : (saved === "digital" ? "digital" : (saved === "diary" ? "diary" : "dial")));
+  setMode(wantCharge ? "charge" : (saved === "digital" ? "digital" : "dial"));
   if (wantCharge) readBattery();
 
   stage.addEventListener("click", function (ev) {
@@ -595,8 +595,8 @@
     var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
     if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
     swiped = true; setTimeout(function () { swiped = false; }, 600);
-    if (dx < 0 && diaryMode.hidden) setMode("diary");
-    else if (dx > 0 && !diaryMode.hidden) setMode(lastFace || "dial");
+    /* 6 Nov 2026: the diary face is retired (work diary moved to Copilot), so a swipe left does nothing. */
+    if (dx > 0 && !diaryMode.hidden) setMode(lastFace || "dial");
   }, false);
 
   /* ── THE DIARY ───────────────────────────────────────────────────────────────────────────

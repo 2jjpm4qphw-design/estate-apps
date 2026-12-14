@@ -1,8 +1,10 @@
-/* Still Room service worker — caches the app shell so it launches offline.
- * Never caches the gist API. Bump CACHE on shell changes.
+/* Long Gallery service worker — copied from the Larder's.
+ * Caches the app shell so it opens offline. Never touches the gist (api.github.com is left alone).
+ * Bump CACHE on every shell change so the Macs pick up the new version.
  */
-var CACHE = 'stillroom-v11';
-var SHELL = ['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-maskable-512.png'];
+var CACHE = 'long-gallery-v1';   // 11 Nov 2026 — first version
+var SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png',
+             './icon-maskable-512.png', './apple-touch-icon.png'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(SHELL); }).then(function () { return self.skipWaiting(); }));
 });
@@ -12,8 +14,16 @@ self.addEventListener('activate', function (e) {
   }).then(function () { return self.clients.claim(); }));
 });
 self.addEventListener('fetch', function (e) {
-  var req = e.request; if (req.method !== 'GET') return;
+  var req = e.request;
+  if (req.method !== 'GET') return;
   var url; try { url = new URL(req.url); } catch (_) { return; }
+  if (url.hostname === 'api.github.com' || url.hostname.indexOf('githubusercontent.com') >= 0) return;
+  if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com') {
+    e.respondWith(caches.match(req).then(function (r) {
+      return r || fetch(req).then(function (res) { var copy = res.clone(); caches.open(CACHE).then(function (c) { c.put(req, copy); }); return res; });
+    }));
+    return;
+  }
   if (url.origin !== self.location.origin) return;
   if (req.mode === 'navigate') {
     e.respondWith(fetch(req).then(function (res) {

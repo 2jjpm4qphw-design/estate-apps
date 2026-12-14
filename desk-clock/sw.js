@@ -22,7 +22,8 @@
  *
  * Bump CACHE on every change to the shell or the page, or phones keep the old one.
  */
-var CACHE = 'desk-clock-v6';        /* v6, 21 Oct 2026 — diary face (swipe left), night from 23:00 to 07:00. */
+var CACHE = 'desk-clock-v7';        /* v7, 6 Nov 2026 — diary face retired; swipe left does nothing. */
+/* was: */ // desk-clock-v6        /* v6, 21 Oct 2026 — diary face (swipe left), night from 23:00 to 07:00. */
 var FONT_CACHE = 'desk-clock-fonts-v1';
 
 var SHELL = [
