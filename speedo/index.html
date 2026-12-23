@@ -28,7 +28,7 @@ body{background:var(--bg,#050608);color:var(--ink,#fff);font-family:Montserrat,-
 #dialWrap{position:relative;width:min(94vw,74vh);aspect-ratio:1;max-width:100%}
 @media (orientation:landscape){ #dialWrap{width:min(88vh,62vw)} }
 #dial{width:100%;height:100%;display:block;overflow:visible}
-#crest{position:absolute;right:1.5%;bottom:0;width:9%;height:auto;opacity:.34;pointer-events:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.6))}
+#crest{position:absolute;left:1%;top:0;width:10%;height:auto;opacity:.92;pointer-events:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.7))}
 /* Yuletide snow: a few flakes drifting over the dial box only */
 #snow{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:1}
 #snow b{position:absolute;top:-6%;color:#fff;font-weight:400;line-height:1;opacity:var(--o);font-size:var(--s);animation:fall var(--d) linear infinite;animation-delay:var(--l)}
@@ -92,7 +92,7 @@ body[data-face="night"] #ctl button{opacity:.6}
 </head>
 <body>
 <div id="stage">
-  <div id="dialWrap"><svg id="dial" viewBox="0 0 1000 1000" role="img" aria-label="Speedometer"></svg><img id="crest" src="./crest-silver.png" alt="" hidden></div><div id="snow" aria-hidden="true" hidden></div><svg id="bank" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true" style="display:none"><path d="M0 40 L0 22 C30 8 60 26 95 16 C130 6 160 24 200 14 C240 4 270 22 305 12 C340 4 370 20 400 10 L400 40 Z" fill="#F4F8FF"/><path d="M0 40 L0 30 C50 22 90 34 140 27 C200 20 250 33 310 25 C350 21 380 28 400 24 L400 40 Z" fill="#DDE7F5"/></svg>
+  <div id="dialWrap"><svg id="dial" viewBox="0 0 1000 1000" role="img" aria-label="Speedometer"></svg><img id="crest" src="./crest-colour.png" alt="" hidden></div><div id="snow" aria-hidden="true" hidden></div><svg id="bank" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true" style="display:none"><path d="M0 40 L0 22 C30 8 60 26 95 16 C130 6 160 24 200 14 C240 4 270 22 305 12 C340 4 370 20 400 10 L400 40 Z" fill="#F4F8FF"/><path d="M0 40 L0 30 C50 22 90 34 140 27 C200 20 250 33 310 25 C350 21 380 28 400 24 L400 40 Z" fill="#DDE7F5"/></svg>
   <div id="side">
     <div class="roundel unk" id="roundel" aria-live="polite">–</div>
     <div id="limLbl">Speed limit</div>

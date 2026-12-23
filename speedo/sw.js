@@ -2,9 +2,9 @@
  * Caches the app shell so the app opens with NO SIGNAL — the car is often a dead zone. Speed limits still need signal.
  * Bump CACHE on every shell change so phones pick up the new version.
  */
-var CACHE = 'speedo-v3';   // 23 Dec 2026 — Yuletide with more character
+var CACHE = 'speedo-v4';   // 23 Dec 2026 — colour crest top left on The Agent
 var SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png',
-             './icon-maskable-512.png', './apple-touch-icon.png', './crest-silver.png'];
+             './icon-maskable-512.png', './apple-touch-icon.png', './crest-colour.png'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(SHELL); })
