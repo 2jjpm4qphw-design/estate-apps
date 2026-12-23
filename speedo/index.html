@@ -30,10 +30,17 @@ body{background:var(--bg,#050608);color:var(--ink,#fff);font-family:Montserrat,-
 #dial{width:100%;height:100%;display:block;overflow:visible}
 #crest{position:absolute;right:1.5%;bottom:0;width:9%;height:auto;opacity:.34;pointer-events:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.6))}
 /* Yuletide snow: a few flakes drifting over the dial box only */
-#snow{position:absolute;inset:-4% -4% 0;overflow:hidden;pointer-events:none;border-radius:50%}
+#snow{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+#snow b{position:absolute;top:-6%;color:#fff;font-weight:400;line-height:1;opacity:var(--o);font-size:var(--s);animation:fall var(--d) linear infinite;animation-delay:var(--l)}
+#bank{position:fixed;left:0;right:0;bottom:0;height:9vh;pointer-events:none;z-index:1}
+#side,#dialWrap{z-index:2}
+.bulb{animation:twinkle var(--t) ease-in-out infinite;animation-delay:var(--td)}
+@keyframes twinkle{0%,100%{opacity:1}50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.bulb{animation:none}}
 #snow i{position:absolute;top:-4%;width:var(--s);height:var(--s);border-radius:50%;background:#fff;opacity:var(--o);animation:fall var(--d) linear infinite;animation-delay:var(--l)}
 @keyframes fall{0%{transform:translate(0,0)}50%{transform:translate(var(--x),55vh)}100%{transform:translate(0,110vh)}}
 @media (prefers-reduced-motion:reduce){#snow{display:none}}
+body[data-face="yule"] #ctl{z-index:3}
 #side{display:flex;flex-direction:column;align-items:center;gap:1.4vh;min-width:0}
 @media (orientation:landscape){ #side{order:2} }
 
@@ -85,7 +92,7 @@ body[data-face="night"] #ctl button{opacity:.6}
 </head>
 <body>
 <div id="stage">
-  <div id="dialWrap"><svg id="dial" viewBox="0 0 1000 1000" role="img" aria-label="Speedometer"></svg><img id="crest" src="./crest-silver.png" alt="" hidden><div id="snow" aria-hidden="true" hidden></div></div>
+  <div id="dialWrap"><svg id="dial" viewBox="0 0 1000 1000" role="img" aria-label="Speedometer"></svg><img id="crest" src="./crest-silver.png" alt="" hidden></div><div id="snow" aria-hidden="true" hidden></div><svg id="bank" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true" style="display:none"><path d="M0 40 L0 22 C30 8 60 26 95 16 C130 6 160 24 200 14 C240 4 270 22 305 12 C340 4 370 20 400 10 L400 40 Z" fill="#F4F8FF"/><path d="M0 40 L0 30 C50 22 90 34 140 27 C200 20 250 33 310 25 C350 21 380 28 400 24 L400 40 Z" fill="#DDE7F5"/></svg>
   <div id="side">
     <div class="roundel unk" id="roundel" aria-live="polite">–</div>
     <div id="limLbl">Speed limit</div>
@@ -161,7 +168,7 @@ function majorStep(){return units==="mph"?20:20;}
 function toDisp(ms){return units==="mph"?ms*2.236936:ms*3.6;}
 
 /* ══════════ drawing ══════════ */
-var dial=$("dial"), needle=null, readout=null, segs=[], over=false;
+var dial=$("dial"), needle=null, readout=null, segs=[], over=false, sleigh=null, nice=null;
 function ang(v,t){var m=maxScale(t);var a=-t.sweep/2+t.sweep*Math.max(0,Math.min(1,v/m));return a;}
 function pol(r,a){var rad=(a-90)*Math.PI/180;return [500+r*Math.cos(rad),500+r*Math.sin(rad)];}
 function arcPath(r,a0,a1){var p0=pol(r,a0),p1=pol(r,a1);var large=(a1-a0)>180?1:0;return "M"+p0[0].toFixed(1)+" "+p0[1].toFixed(1)+" A"+r+" "+r+" 0 "+large+" 1 "+p1[0].toFixed(1)+" "+p1[1].toFixed(1);}
@@ -172,15 +179,16 @@ function draw(){
   document.body.setAttribute("data-face",t.id);document.body.style.setProperty("--bg",t.bg);document.body.style.background=t.bg;
   document.body.style.setProperty("--ink",t.ink);document.body.style.setProperty("--muted",t.muted);document.body.style.setProperty("--accent",t.accent);
   document.querySelector('meta[name="theme-color"]').setAttribute("content","#000");
-  dial.innerHTML="";S("defs",{},dial);segs=[];needle=null;
+  dial.innerHTML="";S("defs",{},dial);segs=[];needle=null;sleigh=null;nice=null;
   if(t.kind==="dial") drawDial(t); else drawDigital(t);
   $("crest").hidden=(t.id!=="agent");
-  var sn=$("snow"); sn.hidden=(t.id!=="yule");
+  var sn=$("snow"); sn.hidden=(t.id!=="yule"); $("bank").style.display=(t.id==="yule")?"block":"none";
   if(t.id==="yule"&&!sn.childElementCount){
-    for(var f=0;f<34;f++){var fl=document.createElement("i");
+    for(var f=0;f<60;f++){var fl=document.createElement("b");
+      fl.textContent=Math.random()<0.4?"❄":"•";
       fl.style.left=(Math.random()*100).toFixed(1)+"%";
-      fl.style.setProperty("--s",(2+Math.random()*4).toFixed(1)+"px");
-      fl.style.setProperty("--o",(0.35+Math.random()*0.5).toFixed(2));
+      fl.style.setProperty("--s",(fl.textContent==="❄"?10+Math.random()*14:8+Math.random()*10).toFixed(1)+"px");
+      fl.style.setProperty("--o",(0.45+Math.random()*0.5).toFixed(2));
       fl.style.setProperty("--d",(9+Math.random()*10).toFixed(1)+"s");
       fl.style.setProperty("--l",(-Math.random()*18).toFixed(1)+"s");
       fl.style.setProperty("--x",((Math.random()-0.5)*40).toFixed(0)+"px");
@@ -217,12 +225,23 @@ function drawDial(t){
     /* a ring of tiny snowflake dots between ticks and numerals */
     var ring=S("g",{opacity:.35},dial);
     for(var k=0;k<36;k++){var pp=pol(455,k*10);S("circle",{cx:pp[0].toFixed(1),cy:pp[1].toFixed(1),r:3,fill:"#fff"},ring);}
+    /* fairy lights round the bezel, on a wire */
+    S("circle",{cx:500,cy:500,r:477,fill:"none",stroke:"#1b2a1f","stroke-width":3,"stroke-dasharray":"2 6"},dial);
+    var cols=["#FF3B3B","#FFD23F","#3EE06B","#3FA9FF","#FF7BD5"];
+    for(var bl=0;bl<28;bl++){var ba=bl*360/28+6,bp=pol(477,ba);
+      var g1=S("g",{transform:"translate("+bp[0].toFixed(1)+" "+bp[1].toFixed(1)+") rotate("+ba+")"},dial);
+      S("rect",{x:-4,y:-14,width:8,height:7,rx:1.5,fill:"#4a4a4a"},g1);
+      var bulb=S("ellipse",{cx:0,cy:0,rx:8,ry:12,fill:cols[bl%5],"class":"bulb"},g1);
+      bulb.style.setProperty("--t",(1.2+(bl%4)*0.45)+"s");bulb.style.setProperty("--td",(-(bl*0.37)%2).toFixed(2)+"s");
+      S("ellipse",{cx:-2.5,cy:-3,rx:2.2,ry:4,fill:"rgba(255,255,255,.7)"},g1);}
+    /* snow piled on top of the bezel */
+    S("path",{d:"M300 72 C330 30 380 40 410 26 C440 14 470 30 500 20 C535 10 560 30 595 24 C630 18 660 36 700 72 C680 64 660 70 640 66 C625 90 612 64 596 70 C570 60 545 74 520 64 C505 84 490 62 470 66 C445 58 420 72 395 64 C380 88 368 62 350 70 C335 64 318 70 300 72 Z",fill:"#FFFFFF",stroke:"#D7E3F3","stroke-width":2},dial);
     /* the star above 70 */
     var st=S("g",{transform:"translate(500 232)"},dial), pts=[];
     for(var q=0;q<10;q++){var rr=q%2?11:26,aa=(q*36-90)*Math.PI/180;pts.push((rr*Math.cos(aa)).toFixed(1)+","+(rr*Math.sin(aa)).toFixed(1));}
     S("polygon",{points:pts.join(" "),fill:"#F4DC8C"},st);
     /* holly: two leaves and three berries under the readout */
-    var h=S("g",{transform:"translate(500 856) scale(1.45)"},dial);
+    var h=S("g",{transform:"translate(500 878) scale(1.3)"},dial);
     var leaf="M0 0 C14 -10 26 -6 34 -16 C38 -8 46 -6 54 -10 C52 -2 56 4 62 6 C50 12 38 10 30 18 C26 10 16 10 10 12 C10 6 6 2 0 0 Z";
     S("path",{d:leaf,fill:"#2E8B4E",stroke:"#1B5E32","stroke-width":2,transform:"translate(4 2)"},h);
     S("path",{d:leaf,fill:"#2E8B4E",stroke:"#1B5E32","stroke-width":2,transform:"scale(-1 1) translate(4 2)"},h);
@@ -281,6 +300,19 @@ function drawDial(t){
     S("rect",{x:495,y:500,width:10,height:90,rx:3,fill:"#2b2f35"},needle);
   }
   S("circle",{cx:500,cy:500,r:t.extra==="disc"?34:28,fill:"url(#hb)",stroke:"rgba(0,0,0,.5)","stroke-width":2},dial);
+  if(t.extra==="yule"){
+    /* a Santa hat on the hub */
+    var hat=S("g",{transform:"translate(500 488)"},dial);
+    S("path",{d:"M-30 8 C-26 -24 -6 -46 26 -40 C14 -30 10 -14 22 2 Z",fill:"#C8202E",stroke:"#7d0f18","stroke-width":2},hat);
+    S("rect",{x:-34,y:2,width:62,height:16,rx:8,fill:"#FFFFFF"},hat);
+    S("circle",{cx:30,cy:-40,r:9,fill:"#FFFFFF"},hat);
+    /* a sleigh and reindeer that ride the edge of the dial with your speed */
+    sleigh=S("text",{x:0,y:0,"text-anchor":"middle","font-size":64,"dominant-baseline":"middle"},dial);
+    sleigh.textContent="🦌🛷";
+    /* naughty or nice, under the speed */
+    nice=S("text",{x:500,y:820,"text-anchor":"middle","font-family":"Montserrat, sans-serif","font-weight":800,"font-size":30,"letter-spacing":6,fill:"#3EE06B"},dial);
+    nice.textContent="NICE LIST";
+  }
   /* glass highlight */
   grad("gl",[["rgba(255,255,255,.10)",0],["rgba(255,255,255,0)",.55]],"linearGradient",{x1:"0",y1:"0",x2:"0",y2:"1"});
   S("path",{d:"M60 500 A440 440 0 0 1 940 500 A520 300 0 0 0 60 500 Z",fill:"url(#gl)","pointer-events":"none"},dial);
@@ -330,6 +362,9 @@ function render(force){
     else mk.setAttribute("opacity","0");
   }
   var isOver=!!(limit && v>toLim(limit)+1);
+  if(sleigh){var sa=ang(v,t),sp=pol(398,sa);sleigh.setAttribute("x",sp[0].toFixed(1));sleigh.setAttribute("y",sp[1].toFixed(1));
+    sleigh.setAttribute("transform","scale(-1 1) translate("+(-2*sp[0]).toFixed(1)+" 0)");}
+  if(nice){var nk=isOver?"NAUGHTY LIST":(limit?"NICE LIST":"HO HO HO");if(nice.textContent!==nk){nice.textContent=nk;nice.setAttribute("fill",isOver?"#FF4D4D":(limit?"#3EE06B":"#F4DC8C"));}}
   if(isOver!==over||force){over=isOver;document.body.classList.toggle("over",over);}
 }
 function toLim(l){ /* limit in display units */
