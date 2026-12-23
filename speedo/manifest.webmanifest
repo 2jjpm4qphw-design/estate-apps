@@ -1,7 +1,7 @@
 {
   "name": "The Speedo",
   "short_name": "Speedo",
-  "description": "Your speed and the road's limit, on six faces.",
+  "description": "Your speed and the road's limit, on seven faces.",
   "start_url": "./",
   "scope": "./",
   "display": "fullscreen",
