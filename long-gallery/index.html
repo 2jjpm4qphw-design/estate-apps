@@ -70,6 +70,9 @@ section{display:flex;flex-direction:column;gap:12px}
 .go-btn{border:0;background:var(--lime);color:var(--ink);font-weight:800;font-size:17px;border-radius:14px;padding:17px 14px;width:100%;letter-spacing:.01em}
 .go-btn:active{transform:translateY(1px)}
 .alt{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.focus{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.fbtn{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:12px}
+.fbtn b{font-size:15px;font-weight:800}.fbtn span{font-size:12px;color:var(--muted);font-weight:500}
 .btn{border:1px solid var(--line2);background:var(--line);border-radius:10px;padding:10px 12px;font-size:13.5px;font-weight:600}
 .btn.pri{border-color:var(--lime);background:transparent;color:var(--fg);box-shadow:inset 0 0 0 1px var(--lime)}
 .btn.danger{border-color:var(--err);color:var(--err);background:transparent}
@@ -355,6 +358,79 @@ var EX = {
     cues: ["Back flat against a wall, slide down", "Go only as low as feels OK — thighs level is the goal, not the start", "Hands off your knees"],
     start: P({ a: [8, 8], b: [8, 8], l: [86, 0], m: [86, 0] }) },
 
+
+  /* ── kettlebell focus (added 25 Dec 2026). load "any": pick the 3 kg / 5 kg dumbbell or the 14 kg bell ── */
+  halo: { name: "Kettlebell halo", kind: "reps", load: "any", side: true, range: [5, 8], sets: 3, anchor: "A1", slow: true,
+    carry: [{ type: "kb", at: "W1" }], def: { home: 5, gym: 8 },
+    cues: ["Hold the bell upside down by the horns at your chest (or a dumbbell by both ends)", "Circle it slowly round your head, close to the neck — elbows lead", "All reps one way, then the other. Learn it light: 14 kg comes later"],
+    start: P({ a: [30, 165], b: [30, 165] }), end: P({ a: [165, -115], b: [165, -115] }) },
+  atw: { name: "Around the world", kind: "reps", load: "kb", side: true, range: [6, 10], sets: 3, anchor: "A1", def: { home: 14, gym: 12 },
+    carry: [{ type: "kb", at: "W1" }],
+    cues: ["Stand tall, bell in front of you at hip height", "Pass it hand to hand round your waist — hips stay still", "All reps one way, then the other. Brace your stomach"],
+    start: P({ a: [20, 15], b: [20, 15] }), end: P({ a: [-20, -15], b: [-20, -15] }) },
+  overhold: { name: "Overhead hold", kind: "time", load: "any", side: true, range: [15, 30], sets: 2, def: { home: 5, gym: 8 },
+    carry: [{ type: "kb", at: "W1" }],
+    cues: ["Press the weight up and lock the arm, bicep by your ear", "Ribs down, stomach tight — don't lean back", "Hold, breathe, lower carefully. Then the other arm"],
+    start: P({ a: [178, 178], b: [0, 0] }) },
+  pullover: { name: "Lying pullover", kind: "reps", load: "any", range: [8, 12], sets: 3, anchor: "S", slow: true, def: { home: 5, gym: 8 },
+    carry: [{ type: "kb", at: "W1" }],
+    cues: ["Lie on your back, knees bent, weight held above your chest", "Arms nearly straight, lower it back over your head", "Only as far as your lower back stays down. Pull it back over"],
+    start: P({ t: -90, a: [180, 180], b: [180, 180], l: [138, 18], m: [138, 18] }), end: P({ t: -90, a: [-100, -100], b: [-100, -100], l: [138, 18], m: [138, 18] }) },
+
+  kbcurl: { name: "Kettlebell curl", kind: "reps", load: "kb", range: [8, 12], sets: 3, anchor: "A1", def: { home: 14, gym: 12 },
+    carry: [{ type: "kb", at: "W1" }],
+    cues: ["Hold the bell by the horns, arms long", "Curl it up to your chest — elbows pinned to your sides", "Lower slowly. No swinging from the back"],
+    start: P({ a: [2, 2], b: [2, 2] }), end: P({ a: [8, 160], b: [8, 160] }) },
+  hammer: { name: "Hammer curl", kind: "reps", load: "db", range: [10, 15], sets: 3, anchor: "A1", def: { home: 5, gym: 8 },
+    carry: [{ type: "db", at: "W1" }],
+    cues: ["A dumbbell in each hand, thumbs facing forward", "Curl up without turning the wrists — this one builds the forearms", "Two seconds down on every rep"],
+    start: P({ a: [2, 2], b: [2, 2] }), end: P({ a: [8, 160], b: [8, 160] }) },
+  conc: { name: "Concentration curl", kind: "reps", load: "db", side: true, range: [8, 12], sets: 2, anchor: "A1", def: { home: 5, gym: 8 },
+    props: [{ type: "box", x: "H", dx: -3, w: 20, top: "H", dtop: 3 }], carry: [{ type: "db", at: "W1" }],
+    cues: ["Sit, elbow resting on the inside of your thigh", "Curl the dumbbell up to your shoulder and squeeze", "Lower all the way. All reps one arm, then swap"],
+    start: P({ t: 150, a: [20, 10], b: [30, 30], l: [90, 0], m: [90, 0] }), end: P({ t: 150, a: [20, 140], b: [30, 30], l: [90, 0], m: [90, 0] }) },
+  revcurl: { name: "Reverse curl", kind: "reps", load: "db", range: [10, 15], sets: 2, anchor: "A1", def: { home: 3, gym: 5 },
+    carry: [{ type: "db", at: "W1" }],
+    cues: ["Palms facing down, dumbbells at your thighs", "Curl up keeping the knuckles on top", "Light weight — you'll feel it on top of the forearm"],
+    start: P({ a: [2, 2], b: [2, 2] }), end: P({ a: [8, 150], b: [8, 150] }) },
+
+  twist: { name: "Russian twist", kind: "reps", load: "any", side: true, range: [8, 12], sets: 3, anchor: "H", def: { home: 5, gym: 8 },
+    carry: [{ type: "kb", at: "W1" }],
+    cues: ["Sit, knees bent, lean back until your stomach works", "Turn your shoulders to touch the weight down beside one hip, then the other", "Feet down to start; lift them when it gets easy"],
+    start: P({ t: 140, a: [110, 100], b: [110, 100], l: [60, -40], m: [60, -40] }), end: P({ t: 140, a: [70, 60], b: [70, 60], l: [60, -40], m: [60, -40] }) },
+  sideplank: { name: "Side plank", kind: "time", load: "none", side: true, range: [15, 30], sets: 2, anchor: "T1",
+    cues: ["On your side, elbow under shoulder, feet stacked", "Lift your hips until you're in a straight line", "Knees bent is fine to start. Then the other side"],
+    start: P({ t: 106, a: [0, 90], b: [170, 170], l: [-74, -74], m: [-74, -74], f1: 10, f2: 10 }) },
+  legraise: { name: "Lying leg raise", kind: "reps", load: "none", range: [8, 12], sets: 3, anchor: "H", slow: true,
+    cues: ["Lie on your back, hands under your bottom", "Legs straight (or bent), lift them to point at the ceiling", "Lower slowly — stop before your back arches off the floor"],
+    start: P({ t: -90, a: [90, 90], b: [90, 90], l: [90, 90], m: [90, 90] }), end: P({ t: -90, a: [90, 90], b: [90, 90], l: [175, 175], m: [175, 175] }) },
+
+  kbpress: { name: "One-arm kettlebell press", kind: "reps", load: "kb", side: true, range: [5, 8], sets: 3, anchor: "A1", def: { home: 14, gym: 12 },
+    carry: [{ type: "kb", at: "W1" }],
+    cues: ["Bell resting on the back of your forearm at the shoulder", "Squeeze your bottom and press straight up", "If 14 kg won't go up cleanly, press with both hands or use the 5 kg dumbbells"],
+    start: P({ a: [25, 175], b: [0, 0] }), end: P({ a: [178, 178], b: [0, 0] }) },
+  frontraise: { name: "Front raise", kind: "reps", load: "db", range: [10, 15], sets: 3, anchor: "A1", def: { home: 3, gym: 5 },
+    carry: [{ type: "db", at: "W1" }],
+    cues: ["A light dumbbell in each hand, arms long", "Raise them in front to shoulder height, arms nearly straight", "Lower for a slow count of three"],
+    start: P({ a: [4, 4], b: [4, 4] }), end: P({ a: [90, 92], b: [90, 92] }) },
+  uprow: { name: "Upright row", kind: "reps", load: "kb", range: [8, 12], sets: 3, anchor: "A1", def: { home: 14, gym: 12 },
+    carry: [{ type: "kb", at: "W1" }],
+    cues: ["Hold the bell by the handle, arms long", "Pull it up to your chest, elbows leading out and up", "Stop at chest height — not to your chin"],
+    start: P({ a: [4, 4], b: [4, 4] }), end: P({ a: [95, -60], b: [95, -60] }) },
+
+  kbfloor: { name: "One-arm kettlebell floor press", kind: "reps", load: "kb", side: true, range: [6, 10], sets: 3, anchor: "S", def: { home: 14, gym: 12 },
+    carry: [{ type: "kb", at: "W1" }],
+    cues: ["Lie on your back, bell in one hand, elbow on the floor", "Press straight up over your chest", "Lower until the elbow touches down. All reps one side, then swap"],
+    start: P({ t: -90, a: [90, 180], b: [90, 90], l: [138, 18], m: [138, 18] }), end: P({ t: -90, a: [178, 178], b: [90, 90], l: [138, 18], m: [138, 18] }) },
+  fly: { name: "Floor fly", kind: "reps", load: "db", range: [10, 15], sets: 3, anchor: "S", slow: true, def: { home: 3, gym: 6 },
+    carry: [{ type: "db", at: "W1" }],
+    cues: ["Lie on your back, a dumbbell in each hand above your chest", "Open your arms wide, elbows soft, until they touch the floor", "Hug them back together and squeeze your chest"],
+    start: P({ t: -90, a: [178, 178], b: [178, 178], l: [138, 18], m: [138, 18] }), end: P({ t: -90, a: [118, 150], b: [118, 150], l: [138, 18], m: [138, 18] }) },
+  squeeze: { name: "Squeeze press", kind: "reps", load: "kb", range: [10, 15], sets: 3, anchor: "S", def: { home: 14, gym: 12 },
+    carry: [{ type: "kb", at: "W1" }],
+    cues: ["Lie on your back, bell held by the horns at your chest", "Squeeze your palms into it hard", "Press up and back down, squeezing the whole time"],
+    start: P({ t: -90, a: [110, 175], b: [110, 175], l: [138, 18], m: [138, 18] }), end: P({ t: -90, a: [178, 178], b: [178, 178], l: [138, 18], m: [138, 18] }) },
+
   /* ── stretches (hold, breathe, no bouncing) ── */
   hamstring: { name: "Hamstring stretch", kind: "follow", target: "30 seconds each leg", hold: 30,
     props: [{ type: "box", x: "A1", dx: 1, w: 16, top: "A1", dtop: 2.2 }],
@@ -388,13 +464,22 @@ var PLANS = {
   B: { name: "Session B", sub: "Hinge, press, legs", main: ["deadlift", "press", "split", "row2", "plank"], stretch: ["calf", "kneechest", "hipflexor", "chest"] },
   C: { name: "Session C", sub: "Step, carry, core", main: ["stepup", "floorpress", "carry", "birddog", "wallsit"], stretch: ["hamstring", "kneechest", "calf", "child"] }
 };
+/* Kettlebell focus: pick one, about 25 minutes. Doesn't move the A/B/C rotation on. */
+var FOCUS = {
+  halo:      { name: "Halo", sub: "Round the head and shoulder mobility", main: ["halo", "atw", "overhold", "pullover"], stretch: ["chest", "child"] },
+  arms:      { name: "Arms", sub: "Biceps and forearms", main: ["kbcurl", "hammer", "conc", "revcurl", "carry"], stretch: ["chest", "child"] },
+  core:      { name: "Core", sub: "Stomach and obliques", main: ["twist", "sideplank", "legraise", "deadbug", "atw"], stretch: ["kneechest", "child"] },
+  shoulders: { name: "Shoulders", sub: "Pressing and raises", main: ["kbpress", "press", "frontraise", "uprow", "halo"], stretch: ["chest", "child"] },
+  chest:     { name: "Chest", sub: "Pressing and flys", main: ["kbfloor", "pushup", "fly", "squeeze", "pullover"], stretch: ["chest", "child"] }
+};
+Object.keys(FOCUS).forEach(function (k) { PLANS[k] = { name: "Focus: " + FOCUS[k].name, sub: FOCUS[k].sub, main: FOCUS[k].main, stretch: FOCUS[k].stretch, focus: true }; });
 var STRETCH_ONLY = ["catcow", "hinge", "hamstring", "hipflexor", "chest", "child", "kneechest", "calf"];
 
 </script>
 <script>
 (function () {
 "use strict";
-var BUILD = "long-gallery 2026-11-11 v1";
+var BUILD = "long-gallery 2026-12-25 v2 (kettlebell focus)";
 var $ = function (s) { return document.querySelector(s); };
 var DAY = 864e5, MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"], WD = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
 function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
@@ -446,7 +531,7 @@ function setPref(k, v) { S.prefs[k] = v; S.prefs.u = now(); changed(); }
 /* ══════════════ QUERIES ══════════════ */
 function sessionsList() { return Object.keys(S.sessions).map(function (k) { return S.sessions[k]; }).sort(function (a, b) { return b.start - a.start; }); }
 function nextPlan() {
-  var last = sessionsList().filter(function (x) { return x.plan; })[0];
+  var last = sessionsList().filter(function (x) { return x.plan && /^[ABC]$/.test(x.plan); })[0];
   return !last ? "A" : ({ A: "B", B: "C", C: "A" })[last.plan] || "A";
 }
 function weekCount(mon) { var e = mon + 7 * DAY, r = { train: 0, stretch: 0 }; sessionsList().forEach(function (x) { if (x.start >= mon && x.start < e) { if (x.kind === "stretch") r.stretch++; else r.train++; } }); return r; }
@@ -461,6 +546,7 @@ function kitFor(load, loc) {
   var db = S.prefs.homeDB, kb = S.prefs.homeKB;
   if (load === "kb") return kb.length ? kb : [0];
   if (load === "db") return db.length ? db : [0];
+  if (load === "any") return db.concat(kb).filter(function (v, i, a) { return a.indexOf(v) === i; }).sort(function (a, b) { return a - b; });
   if (load === "bw") return [0].concat(db, kb).filter(function (v, i, a) { return a.indexOf(v) === i; }).sort(function (a, b) { return a - b; });
   return [0];
 }
@@ -471,14 +557,14 @@ function suggestion(exId, loc) {
   var each = e.side ? " each side" : "";
   if (!last) {
     var w = (e.def && e.def[loc]) || 0;
-    return { text: "First time" + (loc === "gym" ? " at the gym" : "") + ": " + (e.load === "kb" || e.load === "db" ? "start with " + wLabel(w) + " and " : "") + "aim for " + lo + "–" + hi + unit + each + ". Leave a couple in the tank.", w: w, r: e.kind === "time" ? 0 : lo };
+    return { text: "First time" + (loc === "gym" ? " at the gym" : "") + ": " + (e.load === "kb" || e.load === "db" || e.load === "any" ? "start with " + wLabel(w) + " and " : "") + "aim for " + lo + "–" + hi + unit + each + ". Leave a couple in the tank.", w: w, r: e.kind === "time" ? 0 : lo };
   }
   var ss = last.sets, w0 = ss[0].w, top = ss.every(function (q) { return (e.kind === "time" ? q.s : q.r) >= hi; });
   var was = "Last time (" + short(last.t) + "): " + ss.map(function (q) { return (q.w ? wLabel(q.w) + " × " : "") + (e.kind === "time" ? q.s + "s" : q.r); }).join(", ") + ".";
   var r0 = e.kind === "time" ? 0 : ss[ss.length - 1].r;
   if (!top) return { text: was + " Beat one number today.", w: w0, r: r0 };
   if (e.kind === "time") return { text: was + " You hit the top every set. Add 5 seconds.", w: w0, r: 0 };
-  if (e.load === "kb" || e.load === "db") {
+  if (e.load === "kb" || e.load === "db" || e.load === "any") {
     var kit = kitFor(e.load, loc), up = null;
     if (!kit) up = w0 + stepW(e.load);
     else for (var i = 0; i < kit.length; i++) if (kit[i] > w0) { up = kit[i]; break; }
@@ -494,12 +580,13 @@ function buildSteps(kind, plan) {
   var p = PLANS[plan], st = [];
   function add(ids, phase, sets) { ids.forEach(function (id) { var e = EX[id]; st.push({ ex: id, phase: phase, sets: e.kind === "follow" ? 0 : (sets || e.sets) }); }); }
   if (kind === "full") { add(WARMUP, "warm"); add(p.main, "main"); add(p.stretch, "stretch"); }
+  else if (kind === "focus") { add(["march", "armswing", "hinge"], "warm"); add(p.main, "main"); add(p.stretch, "stretch"); }
   else if (kind === "short") { add(WARMUP.slice(0, 2), "warm"); add(p.main.slice(0, 2), "main", 2); add(p.stretch.slice(0, 2), "stretch"); }
   else add(STRETCH_ONLY, "stretch");
   return st;
 }
-function startSession(kind) {
-  var plan = kind === "stretch" ? null : nextPlan();
+function startSession(kind, focus) {
+  var plan = kind === "stretch" ? null : (kind === "focus" ? focus : nextPlan());
   A = { id: uid("s"), kind: kind, plan: plan, loc: S.prefs.loc, start: now(), steps: buildSteps(kind, plan || "A"), i: 0, log: {}, done: {}, stepStart: now(), restFrom: 0, holdFrom: 0, cur: null, confirm: null };
   saveActive(); ui.tab = "today"; wake(true); render();
 }
@@ -555,6 +642,10 @@ function renderToday() {
   h += '<button class="go-btn" data-start="full">Start ' + esc(p.name) + "</button>";
   h += '<div class="alt"><button class="btn" data-start="short">10-minute version</button><button class="btn" data-start="stretch">Stretch only · 12 min</button></div>';
   h += '<div class="hint">Low day? The 10-minute version still counts, and still moves you on to the next session.</div></div>';
+  // kettlebell focus
+  h += '<div class="card"><div class="kicker">Kettlebell focus · about 25 min</div><div class="muted">Pick one when you want to work a single area. It counts towards your 3 a week but doesn\'t change what\'s next up.</div><div class="focus">';
+  Object.keys(FOCUS).forEach(function (k) { var f = FOCUS[k]; h += '<button class="btn fbtn" data-focus="' + k + '"><b>' + esc(f.name) + '</b><span>' + esc(f.sub) + '</span></button>'; });
+  h += '</div></div>';
   // this week
   var wk = weekCount(mondayOf(now())), dots = "";
   for (var i = 0; i < 3; i++) dots += '<i class="' + (i < wk.train ? "on" : "") + '"></i>';
@@ -722,6 +813,7 @@ document.addEventListener("click", function (ev) {
   if (d.tab) { ui.tab = d.tab; lsSet("long-gallery:tab", d.tab); render(); return; }
   if (d.loc) { setPref("loc", d.loc); return; }
   if (d.units) { setPref("units", d.units); return; }
+  if (d.focus) { ui.justDone = null; startSession("focus", d.focus); return; }
   if (d.start) { ui.justDone = null; startSession(d.start); return; }
   if (d.open) { ui.open = ui.open === d.open ? null : d.open; ui.confirmDel = null; render(); return; }
   if (d.askdel) { ui.confirmDel = d.askdel; render(); return; }
