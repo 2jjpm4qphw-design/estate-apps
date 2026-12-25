@@ -2,7 +2,7 @@
  * Caches the app shell so it opens offline. Never touches the gist (api.github.com is left alone).
  * Bump CACHE on every shell change so the Macs pick up the new version.
  */
-var CACHE = 'long-gallery-v2';   // 25 Dec 2026 — kettlebell focus sessions
+var CACHE = 'long-gallery-v3';   // 25 Dec 2026 — 8 kg kettlebell
 var SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png',
              './icon-maskable-512.png', './apple-touch-icon.png'];
 self.addEventListener('install', function (e) {

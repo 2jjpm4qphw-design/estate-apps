@@ -302,7 +302,7 @@ var EX = {
 
   /* ── strength ── */
   goblet: { name: "Goblet squat", kind: "reps", load: "kb", range: [8, 12], sets: 3, anchor: "A1",
-    carry: [{ type: "kb", at: "W1" }], def: { home: 14, gym: 12 },
+    carry: [{ type: "kb", at: "W1" }], def: { home: 8, gym: 12 },
     cues: ["Hold the kettlebell by the horns at your chest", "Sit down between your heels, chest up", "Drive up through your whole foot"],
     start: P({ a: [25, 165], b: [25, 165] }), end: P({ t: 155, a: [40, 170], b: [40, 170], l: [78, -22], m: [78, -22] }) },
   pushup: { name: "Incline push-up", kind: "reps", load: "bw", range: [6, 12], sets: 3, anchor: "W1",
@@ -311,7 +311,7 @@ var EX = {
     start: P({ t: 128, a: [22, 22], b: [22, 22], l: [-52, -52], m: [-52, -52], f1: 40, f2: 40 }),
     end: P({ t: 122, a: [-30, 50], b: [-30, 50], l: [-58, -58], m: [-58, -58], f1: 40, f2: 40 }) },
   row1: { name: "One-arm row", kind: "reps", load: "kb", side: true, range: [8, 12], sets: 3, anchor: "W2",
-    props: [{ type: "box", x: "W2", w: 26, top: "W2", dtop: 2 }], carry: [{ type: "kb", at: "W1" }], def: { home: 14, gym: 14 },
+    props: [{ type: "box", x: "W2", w: 26, top: "W2", dtop: 2 }], carry: [{ type: "kb", at: "W1" }], def: { home: 8, gym: 14 },
     cues: ["One hand on a chair or bench, back flat", "Pull the weight up to your hip — elbow close to your side", "Lower it slowly. Do all reps one side, then swap"],
     start: P({ t: 104, a: [0, 0], b: [40, 25], l: [12, -4], m: [-14, -6] }), end: P({ t: 104, a: [-72, 0], b: [40, 25], l: [12, -4], m: [-14, -6] }) },
   bridge: { name: "Glute bridge", kind: "reps", load: "bw", range: [10, 15], sets: 3, anchor: "A1", def: { home: 0, gym: 0 },
@@ -321,7 +321,7 @@ var EX = {
     cues: ["On your back, arms up to the ceiling, knees above hips", "Press your lower back into the floor and keep it there", "Slowly reach one arm back and the opposite leg out, then swap"],
     start: P({ t: -90, a: [180, 180], b: [180, 180], l: [180, 90], m: [180, 90] }), end: P({ t: -90, a: [180, 180], b: [-110, -105], l: [100, 95], m: [180, 90] }) },
   deadlift: { name: "Kettlebell deadlift", kind: "reps", load: "kb", range: [8, 12], sets: 3, anchor: "A1",
-    carry: [{ type: "kb", at: "W1" }], def: { home: 14, gym: 16 },
+    carry: [{ type: "kb", at: "W1" }], def: { home: 8, gym: 16 },
     cues: ["Kettlebell between your feet, push your hips back to reach it", "Flat back, arms long, chest proud", "Stand up tall by driving your hips forward"],
     start: P({ t: 128, a: [2, 2], b: [2, 2], l: [38, -12], m: [38, -12] }), end: P({ a: [4, 4], b: [4, 4] }) },
   press: { name: "Seated shoulder press", kind: "reps", load: "db", range: [8, 12], sets: 3, anchor: "A1",
@@ -346,7 +346,7 @@ var EX = {
     carry: [{ type: "db", at: "W1" }],
     cues: ["Lie on your back, knees bent, a dumbbell in each hand", "Elbows rest on the floor, forearms upright", "Press straight up, then lower until the elbows touch down"],
     start: P({ t: -90, a: [90, 180], b: [90, 180], l: [138, 18], m: [138, 18] }), end: P({ t: -90, a: [178, 178], b: [178, 178], l: [138, 18], m: [138, 18] }) },
-  carry: { name: "Farmer's carry", kind: "time", load: "kb", range: [20, 40], sets: 3, def: { home: 14, gym: 16 },
+  carry: { name: "Farmer's carry", kind: "time", load: "kb", range: [20, 40], sets: 3, def: { home: 8, gym: 16 },
     carry: [{ type: "kb", at: "W1" }],
     cues: ["Kettlebell in one hand, stand tall — don't lean", "Walk slowly round the room or garden", "Swap hands each round"],
     start: P({ l: [16, 2], m: [-16, -18], f2: 70, a: [2, 2], b: [20, 20] }), end: P({ l: [-16, -18], m: [16, 2], f1: 70, a: [2, 2], b: [-20, -20] }) },
@@ -362,9 +362,9 @@ var EX = {
   /* ── kettlebell focus (added 25 Dec 2026). load "any": pick the 3 kg / 5 kg dumbbell or the 14 kg bell ── */
   halo: { name: "Kettlebell halo", kind: "reps", load: "any", side: true, range: [5, 8], sets: 3, anchor: "A1", slow: true,
     carry: [{ type: "kb", at: "W1" }], def: { home: 5, gym: 8 },
-    cues: ["Hold the bell upside down by the horns at your chest (or a dumbbell by both ends)", "Circle it slowly round your head, close to the neck — elbows lead", "All reps one way, then the other. Learn it light: 14 kg comes later"],
+    cues: ["Hold the bell upside down by the horns at your chest (or a dumbbell by both ends)", "Circle it slowly round your head, close to the neck — elbows lead", "All reps one way, then the other. Learn it on the 5 kg dumbbell, then the 8 kg bell"],
     start: P({ a: [30, 165], b: [30, 165] }), end: P({ a: [165, -115], b: [165, -115] }) },
-  atw: { name: "Around the world", kind: "reps", load: "kb", side: true, range: [6, 10], sets: 3, anchor: "A1", def: { home: 14, gym: 12 },
+  atw: { name: "Around the world", kind: "reps", load: "kb", side: true, range: [6, 10], sets: 3, anchor: "A1", def: { home: 8, gym: 12 },
     carry: [{ type: "kb", at: "W1" }],
     cues: ["Stand tall, bell in front of you at hip height", "Pass it hand to hand round your waist — hips stay still", "All reps one way, then the other. Brace your stomach"],
     start: P({ a: [20, 15], b: [20, 15] }), end: P({ a: [-20, -15], b: [-20, -15] }) },
@@ -377,7 +377,7 @@ var EX = {
     cues: ["Lie on your back, knees bent, weight held above your chest", "Arms nearly straight, lower it back over your head", "Only as far as your lower back stays down. Pull it back over"],
     start: P({ t: -90, a: [180, 180], b: [180, 180], l: [138, 18], m: [138, 18] }), end: P({ t: -90, a: [-100, -100], b: [-100, -100], l: [138, 18], m: [138, 18] }) },
 
-  kbcurl: { name: "Kettlebell curl", kind: "reps", load: "kb", range: [8, 12], sets: 3, anchor: "A1", def: { home: 14, gym: 12 },
+  kbcurl: { name: "Kettlebell curl", kind: "reps", load: "kb", range: [8, 12], sets: 3, anchor: "A1", def: { home: 8, gym: 12 },
     carry: [{ type: "kb", at: "W1" }],
     cues: ["Hold the bell by the horns, arms long", "Curl it up to your chest — elbows pinned to your sides", "Lower slowly. No swinging from the back"],
     start: P({ a: [2, 2], b: [2, 2] }), end: P({ a: [8, 160], b: [8, 160] }) },
@@ -405,20 +405,20 @@ var EX = {
     cues: ["Lie on your back, hands under your bottom", "Legs straight (or bent), lift them to point at the ceiling", "Lower slowly — stop before your back arches off the floor"],
     start: P({ t: -90, a: [90, 90], b: [90, 90], l: [90, 90], m: [90, 90] }), end: P({ t: -90, a: [90, 90], b: [90, 90], l: [175, 175], m: [175, 175] }) },
 
-  kbpress: { name: "One-arm kettlebell press", kind: "reps", load: "kb", side: true, range: [5, 8], sets: 3, anchor: "A1", def: { home: 14, gym: 12 },
+  kbpress: { name: "One-arm kettlebell press", kind: "reps", load: "kb", side: true, range: [5, 8], sets: 3, anchor: "A1", def: { home: 8, gym: 12 },
     carry: [{ type: "kb", at: "W1" }],
-    cues: ["Bell resting on the back of your forearm at the shoulder", "Squeeze your bottom and press straight up", "If 14 kg won't go up cleanly, press with both hands or use the 5 kg dumbbells"],
+    cues: ["Bell resting on the back of your forearm at the shoulder", "Squeeze your bottom and press straight up", "If 8 kg won't go up cleanly, press with both hands or use the 5 kg dumbbells"],
     start: P({ a: [25, 175], b: [0, 0] }), end: P({ a: [178, 178], b: [0, 0] }) },
   frontraise: { name: "Front raise", kind: "reps", load: "db", range: [10, 15], sets: 3, anchor: "A1", def: { home: 3, gym: 5 },
     carry: [{ type: "db", at: "W1" }],
     cues: ["A light dumbbell in each hand, arms long", "Raise them in front to shoulder height, arms nearly straight", "Lower for a slow count of three"],
     start: P({ a: [4, 4], b: [4, 4] }), end: P({ a: [90, 92], b: [90, 92] }) },
-  uprow: { name: "Upright row", kind: "reps", load: "kb", range: [8, 12], sets: 3, anchor: "A1", def: { home: 14, gym: 12 },
+  uprow: { name: "Upright row", kind: "reps", load: "kb", range: [8, 12], sets: 3, anchor: "A1", def: { home: 8, gym: 12 },
     carry: [{ type: "kb", at: "W1" }],
     cues: ["Hold the bell by the handle, arms long", "Pull it up to your chest, elbows leading out and up", "Stop at chest height — not to your chin"],
     start: P({ a: [4, 4], b: [4, 4] }), end: P({ a: [95, -60], b: [95, -60] }) },
 
-  kbfloor: { name: "One-arm kettlebell floor press", kind: "reps", load: "kb", side: true, range: [6, 10], sets: 3, anchor: "S", def: { home: 14, gym: 12 },
+  kbfloor: { name: "One-arm kettlebell floor press", kind: "reps", load: "kb", side: true, range: [6, 10], sets: 3, anchor: "S", def: { home: 8, gym: 12 },
     carry: [{ type: "kb", at: "W1" }],
     cues: ["Lie on your back, bell in one hand, elbow on the floor", "Press straight up over your chest", "Lower until the elbow touches down. All reps one side, then swap"],
     start: P({ t: -90, a: [90, 180], b: [90, 90], l: [138, 18], m: [138, 18] }), end: P({ t: -90, a: [178, 178], b: [90, 90], l: [138, 18], m: [138, 18] }) },
@@ -426,7 +426,7 @@ var EX = {
     carry: [{ type: "db", at: "W1" }],
     cues: ["Lie on your back, a dumbbell in each hand above your chest", "Open your arms wide, elbows soft, until they touch the floor", "Hug them back together and squeeze your chest"],
     start: P({ t: -90, a: [178, 178], b: [178, 178], l: [138, 18], m: [138, 18] }), end: P({ t: -90, a: [118, 150], b: [118, 150], l: [138, 18], m: [138, 18] }) },
-  squeeze: { name: "Squeeze press", kind: "reps", load: "kb", range: [10, 15], sets: 3, anchor: "S", def: { home: 14, gym: 12 },
+  squeeze: { name: "Squeeze press", kind: "reps", load: "kb", range: [10, 15], sets: 3, anchor: "S", def: { home: 8, gym: 12 },
     carry: [{ type: "kb", at: "W1" }],
     cues: ["Lie on your back, bell held by the horns at your chest", "Squeeze your palms into it hard", "Press up and back down, squeezing the whole time"],
     start: P({ t: -90, a: [110, 175], b: [110, 175], l: [138, 18], m: [138, 18] }), end: P({ t: -90, a: [178, 178], b: [178, 178], l: [138, 18], m: [138, 18] }) },
@@ -479,7 +479,7 @@ var STRETCH_ONLY = ["catcow", "hinge", "hamstring", "hipflexor", "chest", "child
 <script>
 (function () {
 "use strict";
-var BUILD = "long-gallery 2026-12-25 v2 (kettlebell focus)";
+var BUILD = "long-gallery 2026-12-25 v3 (8 kg bell)";
 var $ = function (s) { return document.querySelector(s); };
 var DAY = 864e5, MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"], WD = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
 function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
@@ -500,7 +500,7 @@ function lsDel(k) { try { localStorage.removeItem(k); } catch (_) {} }
    Sessions and weigh-ins carry u (last changed); merge keeps the newer per id; deletions leave a
    tombstone. The session in progress (A) stays on this phone only. */
 var LS = "long-gallery:state", LS_ACT = "long-gallery:active", LS_SYNC = "long-gallery:sync";
-function fresh() { return { v: 1, sessions: {}, weigh: {}, del: {}, prefs: { units: "kg", homeDB: [3, 5], homeKB: [14], loc: "home", u: 0 } }; }
+function fresh() { return { v: 1, sessions: {}, weigh: {}, del: {}, prefs: { units: "kg", homeDB: [3, 5], homeKB: [8, 14], loc: "home", u: 0 } }; }
 var S = fresh(), A = null, _ok = true;
 function nums(a, d) { return Array.isArray(a) ? a.map(Number).filter(function (x) { return x > 0 && x < 200; }).sort(function (x, y) { return x - y; }) : d; }
 function sanitise(o) {
@@ -508,7 +508,7 @@ function sanitise(o) {
   if (o.sessions) Object.keys(o.sessions).forEach(function (k) { var x = o.sessions[k]; if (x && x.id && +x.start) s.sessions[k] = { id: String(x.id), plan: x.plan || null, kind: String(x.kind || "full"), loc: x.loc === "gym" ? "gym" : "home", start: +x.start, end: +x.end || +x.start, sets: Array.isArray(x.sets) ? x.sets.map(function (q) { return { ex: String(q.ex), n: +q.n || 1, w: +q.w || 0, r: +q.r || 0, s: +q.s || 0 }; }) : [], done: Array.isArray(x.done) ? x.done.map(String) : [], u: +x.u || 0 }; });
   if (o.weigh) Object.keys(o.weigh).forEach(function (k) { var x = o.weigh[k]; if (x && x.id && +x.kg > 0) s.weigh[k] = { id: String(x.id), t: +x.t, kg: +x.kg, u: +x.u || 0 }; });
   if (o.del) Object.keys(o.del).forEach(function (k) { s.del[k] = +o.del[k] || 0; });
-  if (o.prefs) s.prefs = { units: o.prefs.units === "st" ? "st" : "kg", homeDB: nums(o.prefs.homeDB, [3, 5]), homeKB: nums(o.prefs.homeKB, [14]), loc: o.prefs.loc === "gym" ? "gym" : "home", u: +o.prefs.u || 0 };
+  if (o.prefs) s.prefs = { units: o.prefs.units === "st" ? "st" : "kg", homeDB: nums(o.prefs.homeDB, [3, 5]), homeKB: (function (k) { if (!o.prefs.kit8) { if (k.indexOf(8) < 0) k.push(8); k.sort(function (a, b) { return a - b; }); } return k; })(nums(o.prefs.homeKB, [8, 14])), kit8: 1, loc: o.prefs.loc === "gym" ? "gym" : "home", u: +o.prefs.u || 0 };
   return s;
 }
 function merge(a, b) {
@@ -569,6 +569,8 @@ function suggestion(exId, loc) {
     if (!kit) up = w0 + stepW(e.load);
     else for (var i = 0; i < kit.length; i++) if (kit[i] > w0) { up = kit[i]; break; }
     if (up && (!kit || up <= Math.max(w0 * 1.6, w0 + 3))) return { text: was + " Top of the range every set. Go up to " + wLabel(up) + " and drop back to " + lo + " reps.", w: up, r: lo };
+    var bigger = kit && kit.filter(function (v) { return v > w0; })[0];
+    if (bigger) return { text: was + " Top of the range every set. " + wLabel(bigger) + " is a big jump from " + wLabel(w0) + ": add 2 reps a set, or take 3 seconds to lower each one, before you try it." + (e.load === "kb" && bigger - w0 > 4 ? " A " + (w0 + 2) + " or " + (w0 + 4) + " kg bell would bridge the gap." : ""), w: w0, r: Math.min(hi + 2, ss[ss.length - 1].r + 2) };
     return { text: was + " You've outgrown the home weights here. Add 2 reps a set, or take 3 seconds to lower each one." + (e.load === "kb" ? " The next kettlebell to buy would be " + (w0 + 2) + "–" + (w0 + 4) + " kg." : ""), w: w0, r: Math.min(hi + 2, ss[ss.length - 1].r + 2) };
   }
   var harder = { pushup: "Use a lower surface: a chair, then the stairs.", bridge: "Rest the kettlebell on your hips.", split: "Hold a dumbbell in each hand.", stepup: "Hold a dumbbell in each hand, or use a higher step." }[exId] || "Slow it right down: 3 seconds each way.";
